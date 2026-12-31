@@ -8,9 +8,10 @@ An entry in **Asmongold's AI Game Jam** (build window Jan 1–28, 2027), built i
 - Design & architecture: [docs/game-design-and-architecture.md](docs/game-design-and-architecture.md) — the pitch, the loop, the levels, the tech plan, the schedule & the scope guardrails.
 
 ## Environments
+- `dev` = where all editing happens. Every lane — Muse, Gem & Grok — works on `dev`. Nobody edits production directly.
 - `main` = production. What is on `main` is what ships.
-- `dev` = the build lane. Work lands on `dev` first, gets checked, then merges to `main`.
-- Dev only needs a back-sync when production itself is edited directly — a hotfix on `main` — so dev never builds on a stale base. A routine merge from dev changes nothing on dev's side.
+- Muse is the only lane that pushes: checked work moves from `dev` to `main` through Muse, always.
+- If production is ever edited directly (an emergency hotfix), dev gets back-synced so it never builds on a stale base. A routine push changes nothing on dev's side.
 
 ## The team
 - **Chris Jones** — entrant & human quarterback
