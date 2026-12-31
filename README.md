@@ -10,7 +10,7 @@ An entry in **Asmongold's AI Game Jam** (build window Jan 1–28, 2027), built i
 ## Environments
 - `main` = production. What is on `main` is what ships.
 - `dev` = the build lane. Work lands on `dev` first, gets checked, then merges to `main`.
-- The two are synced after every production merge. Neither is allowed to drift.
+- Dev only needs a back-sync when production itself is edited directly — a hotfix on `main` — so dev never builds on a stale base. A routine merge from dev changes nothing on dev's side.
 
 ## The team
 - **Chris Jones** — entrant & human quarterback
