@@ -1,0 +1,70 @@
+# Quarterback — Game Design & Architecture
+Asmongold AI Game Jam · working doc v0.1 · Dec 31, 2026 (pre-jam: ideas & planning only — no game code before Jan 1, 12:00 AM CT)
+
+## The pitch
+You are the human quarterback of an AI dev team. Your agents are brilliant & completely out of control: ask for a landing page & someone starts building a space station. Your job is to scope, reject, redirect & ship — before the budget & the deadline bleed out. At the end of each level, **Asmongold presides as gatekeeper**: if the build is worthy, it advances. If it is scope-creep slop, it dies in front of the king.
+
+Why this wins its audience: the player *is* Asmongold's viewer — he literally challenged them to go build an AI game. The game is the jam, played back at the jam. The rigor is the gameplay: this entry is also a working demo of the ModelTweaking three-lane method (human directs, AI does the legwork, human verifies).
+
+## Core loop (one round ≈ 2–3 minutes)
+1. **Brief lands.** A client request with a deadline & a budget (e.g. "a booking page for a 12-person barbershop").
+2. **Agents pitch.** Three agent cards appear — each proposes a build with a scope, a cost & a time. At least one is always an overbuild (gold-plated, AI-blockchain, moon-base energy). Pitches get funnier & more unhinged as levels rise.
+3. **Quarterback calls.** Approve / cut / send back with a note. Every approval spends Budget & Days. Cuts cost a little Morale. Sending back costs Days but can shrink scope.
+4. **Events fire.** Random chaos: an agent "refactors" the finished thing at 2 AM, a vendor deprecates your stack, the client "just has one small change."
+5. **Ship or sink.** Ship a working build before Days hit zero to face the Gatekeeper. Ship nothing, or ship overbuilt slop — the level fails either way.
+
+## Meters
+- **Budget** — money left. Overbuilds torch it.
+- **Days** — clock to the deadline.
+- **Scope** — how bloated the current build is vs. the brief. High scope = Gatekeeper risk.
+- **Morale** — cut too brutally & the agents start shipping garbage on purpose.
+
+## Levels & the Gatekeeper
+- Each level = a bigger client, a tighter deadline, wilder agents.
+- End-of-level judgment: Asmongold weighs what you shipped — on-brief, on-time, on-budget — in his voice: blunt, funny, fair. Worthy → next level. Slop → rejection cutscene & retry.
+- Progression hook: later levels add agent personalities (the Overbuilder, the Refactor Gremlin, the Yes-Man who agrees to every client change) & multi-agent pile-ups where two agents merge their overbuilds into one mega-slop.
+
+## Win / length
+- A run of ~8 levels with rising chaos lands at 30+ minutes with retries & alternate pitches — meets the jam's gameplay minimum without padding: replay value comes from randomized pitches & events, not grind.
+
+## Scope guardrails (the anti-Gem rules — binding on all lanes)
+- One screen, card-based. No engine, no 3D, no physics, no accounts, no servers.
+- Every feature must answer: does the trailer shot exist? If not, it is cut.
+- If a lane proposes something that needs a new tool, a new asset pipeline or a new week — it is an overbuild. It goes in the game as a pitch card, not in the build.
+
+## Tech architecture
+- **Stack:** single-page HTML5 + vanilla JavaScript + CSS. DOM/card UI (not canvas) — fastest to build, easiest to QA, runs anywhere.
+- **Data-driven:** pitches, events & judgments live in plain JS data tables, so writing lanes (Gem, Grok, ChatGPT-free drafts) can add content without touching game logic.
+- **Build:** one static folder, zipped for itch.io (HTML5 embed). Target well under the 512 MB cap — this should ship in the low single-digit MB.
+- **No backend, no sign-ins, no analytics.** Saves in localStorage only.
+- **Art:** flat, bold, meme-literate UI; generated portraits for the agent characters & the Gatekeeper; JPG/PNG only. Keep likeness stylized & parodic — he is the jam's host & the game's judge, drawn as a character, not a deepfake.
+
+## Team lanes (three-lane workflow, jam edition)
+- **Chris** — entrant & human quarterback. Final calls, sign-ins (Discord phone verify, Twitch link, itch.io), trailer approval.
+- **Muse** — orchestrator & production lane. Architecture, game logic, integration, QA passes, itch.io packaging, submission checklist.
+- **Grok** — build lane. Systems & content drafts, pitch/event writing, playtest passes.
+- **Gem** — dev lane. Staged content & art drafts in Drive. Scope-checked like everyone else — the guardrails above are his too.
+- **ChatGPT (free)** — QA lane only. Quick drafts & gut-checks. No paid plan (Chris, Dec 31: "I don't want to pay for that one").
+
+## Open detail (Chris flagged Dec 31 — resolve during architecture, not a blocker)
+- **How does free ChatGPT integrate into the game itself?** Options to weigh at design time: (a) process-only — QA lane, never in the product; (b) in-fiction — one of the agent characters is "the free one" whose pitches are enthusiastic, slightly out of date & rate-limited mid-sentence, which is both a joke & honest disclosure. Recommendation: (b) as a character + (a) in the process. Decide before Level 1 content is written.
+
+## Schedule (build window Jan 1–28, 2027 CT)
+- **Jan 1–3** — core loop playable end-to-end with placeholder content (Levels 1–2).
+- **Jan 4–10** — content build-out: all levels, pitch & event tables, Gatekeeper judgments.
+- **Jan 11–17** — art pass, sound-lite (free/CC0 only), balance & playtest.
+- **Jan 18–24** — hard freeze on features. Bug fixes, trailer shoot (60s, ≥30s unedited gameplay).
+- **Jan 25–28** — itch.io page, disclosure form (list every AI tool used), final submission. Buffer is deliberate: submit by Jan 27, not Jan 28.
+- **Jan 29–31** — trailer voting. **Feb 1** — live finals.
+
+## Compliance checklist
+- [ ] Game started from scratch after Jan 1, 12:00 AM CT (this doc is pre-jam planning — allowed: ideas, tools, teammates)
+- [ ] 30+ minutes of gameplay
+- [ ] Browser-playable build on itch.io, ≤512 MB, no downloads/extensions
+- [ ] Trailer ≥60s with ≥30s unedited gameplay, public on YouTube/Twitch/Vimeo
+- [ ] AI tools disclosed on the entry form (Muse, Grok, Gemini, ChatGPT-free — plus any art/audio tools actually used)
+- [ ] Chris: Discord phone verification + Twitch account link (sign-ins are his lane)
+- [ ] itch.io account ready before upload week (Chris's lane — sign-in)
+
+## Budget posture
+Lean by design (Chris, Dec 31): limited tokens earmarked for this. The concept carries the weight — writing & judgment calls over asset volume. No paid tools, no paid ChatGPT.
