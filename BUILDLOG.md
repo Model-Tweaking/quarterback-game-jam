@@ -31,3 +31,4 @@ How a human & his AI team enter a game jam, documented as it happens. Every entr
 - All JS syntax-checked; the full text passed the house-style grep (zero hits) before commit.
 - Packet 001 out to Gem (dev lane): Levels 3 & 4 content, 12 more events, 6 more Gatekeeper lines — exact schema, tuning bands & acceptance checks spelled out. His lane, his volume; Muse integrates after line-by-line review.
 - Capacity note: Gem's API is a $10 monthly credit (refreshed today), Grok's cap is spent deliberately, Muse's tokens stay earmarked. Time is the constraint, exactly as Chris called it on Day 0.
+- **Cost of the first pass: $0 cash.** One fraction-of-a-cent Gemini API test call against the monthly credit; zero xAI spend (the test calls stalled in the proxy & never reached xAI); one focused Muse session & about an hour of Chris's morning in short bursts. The lean-budget posture is not a slogan so far — it is the receipt.
