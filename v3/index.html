@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Slop Hunt — prototype 3</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div id="wrap">
+  <div id="hud" class="hidden">
+    <div class="hud-item">Score <b id="hud-score">0</b></div>
+    <div class="hud-item">Corridor <b id="hud-level">1</b></div>
+    <div class="hud-item health"><span>Health</span><div class="h bar"><div id="hud-health"></div></div></div>
+    <div class="hud-item door"><span>Door</span><div class="h bar"><div id="hud-door"></div></div></div>
+    <div id="hud-quip"></div>
+  </div>
+  <div id="stage">
+    <canvas id="game" width="960" height="600"></canvas>
+    <div id="overlay">
+      <h1 id="overlay-title"></h1>
+      <p id="overlay-text"></p>
+      <button id="overlay-btn"></button>
+      <p id="controls-note"></p>
+    </div>
+  </div>
+</div>
+<script src="theme.js"></script>
+<script src="engine.js"></script>
+</body>
+</html>

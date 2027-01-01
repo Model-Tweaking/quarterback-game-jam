@@ -38,4 +38,10 @@ How a human & his AI team enter a game jam, documented as it happens. Every entr
 - Pass 2 built the same day (Muse, production lane): `v2/` — a raycaster engine (grid map, DDA walls, billboard sprites, hitscan gavel, wave escalation) + the Asmongold theme pack (hero, three slop enemy types, quips, office floor plan with the golden Gatekeeper door). Syntax-checked, grep-clean, playable in chat within the hour.
 - Pass 1 (the card game) stands as the control group. Nothing was deleted; pivots are cheaper when the old road stays on the map.
 - Gem's Packet 001 (dev-team content) is held & will be re-briefed once the new shape survives playtesting. No lane effort wasted beyond a draft.
+### Jan 1, 2027 — Pass 3: the corridor runs (playtest-driven)
+
+- Chris played Pass 2 & filed the sharpest note of the day: with a solid ceiling & floor, movement was invisible. His fix, adopted whole: **the game moves forward on its own; the player only goes left & right.**
+- Pass 3 (`v3/`) rebuilds the movement model as a corridor runner on the same raycaster: auto-forward run down a long corridor toward the golden door, A/D or arrow keys steer, Space or click swings the gavel. Scrolling floor stripes & banded walls make the speed readable. Slop stands in lanes ahead — dodge it for points or drop it in your lane; Asset Flips now drift toward your lane, which keeps steering honest. Reaching the door clears the corridor, heals a little & the next one runs faster & denser.
+- Controls are now three inputs total. That is the brand-chassis version of the same lesson: the simpler the run, the wider the audience that can play a re-skin.
+- The gavel swing from Pass 2 was approved by Chris exactly as built & carries over untouched. Playtest verdicts are design documents too.
 - **Cost of the first pass: $0 cash.** One fraction-of-a-cent Gemini API test call against the monthly credit; zero xAI spend (the test calls stalled in the proxy & never reached xAI); one focused Muse session & about an hour of Chris's morning in short bursts. The lean-budget posture is not a slogan so far — it is the receipt.

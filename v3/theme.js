@@ -1,0 +1,72 @@
+// THEME PACK — everything brand-specific lives here.
+// The engine (engine.js) reads only QB_THEME. A re-skin for a new brand
+// replaces this file: hero, enemies, quips, colors, floor plan.
+(function () {
+  // Corridor builder: a long straight run, walled both sides, golden door at the far end.
+  // Wall bands alternate tile types so the walls visibly stream past at speed.
+  var W = 9, L = 64;
+  var map = [];
+  for (var y = 0; y < L; y++) {
+    var row = [];
+    for (var x = 0; x < W; x++) {
+      var v = 0;
+      if (y === 0) v = 1;
+      else if (y === 1) v = 3;                    // the Gatekeeper door spans the end
+      else if (x === 0 || x === W - 1) v = (Math.floor(y / 4) % 2 === 0) ? 1 : 2;
+      row.push(v);
+    }
+    map.push(row);
+  }
+
+  window.QB_THEME = {
+    title: "SLOP HUNT",
+    heroName: "Asmongold",
+    weaponName: "Gavel of Judgment",
+    tagline: "The corridor runs itself. You steer. The slop is standing in your lane.",
+    startLabel: "Start the run",
+
+    colors: {
+      ceiling: "#14100a",
+      floor: "#241b12",
+      stripe: "#120d06",
+      wallA: "#5a4632",
+      wallB: "#7a2e2e",
+      wallGold: "#a97b1f",
+      hudText: "#f3e9d2",
+      accent: "#ffb35e"
+    },
+
+    // Enemy types. hp = gavels to drop. drift = lane-seeking speed (tiles per second).
+    enemies: [
+      { id: "slop", name: "AI Slop", color: "#7fae4c", hp: 1, drift: 0, score: 100, radius: 0.32 },
+      { id: "flip", name: "Asset Flip", color: "#b06fc0", hp: 1, drift: 0.55, score: 150, radius: 0.30 },
+      { id: "grift", name: "Crypto Grift", color: "#4c7fae", hp: 3, drift: 0.18, score: 300, radius: 0.38 }
+    ],
+
+    levelQuips: [
+      "Alright. Let us see what garbage the corridor brought in.",
+      "More submissions. Wonderful. My favorite.",
+      "Is that so? You made this in a weekend? It shows.",
+      "Chat, look at this. Look at what I have to deal with.",
+      "Every single one of these thinks it is the next big thing."
+    ],
+    hitQuips: ["Denied.", "Absolutely not.", "Garbage.", "Next.", "That is a no from me."],
+    dodgeQuip: "Stepped around that one. Smart.",
+    breachQuip: "One got through. Unacceptable.",
+    doorQuip: "Judged. The corridor resets. It always resets.",
+    gameOverQuip: "The slop wins this round. Run it back — the corridor is not going to judge itself.",
+
+    run: {
+      baseSpeed: 2.7,        // tiles per second, level 1
+      speedPerLevel: 0.35,
+      steerSpeed: 4.4,
+      spawnEveryTiles: 3.4,  // distance between spawns at level 1
+      spawnTighten: 0.22,    // per level
+      doorHeal: 15
+    },
+
+    map: map,
+    playerStart: { x: 4.5, y: L - 2.5 },
+    doorY: 2.3
+  };
+})();
