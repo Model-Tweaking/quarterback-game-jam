@@ -445,6 +445,19 @@
     drawWeapon();
     drawEffects();
     ctx.restore();
+    if (state.mode === "title") {
+      ctx.fillStyle = "rgba(10,8,4,0.55)";
+      ctx.fillRect(0, H * 0.3, W, 168);
+      ctx.fillStyle = T.colors.accent;
+      ctx.font = "700 52px 'Segoe UI', sans-serif";
+      ctx.textAlign = "center";
+      ctx.fillText(T.title, W / 2, H * 0.3 + 62);
+      ctx.fillStyle = T.colors.hudText;
+      ctx.font = "italic 18px 'Segoe UI', sans-serif";
+      ctx.fillText(T.tagline, W / 2, H * 0.3 + 96);
+      ctx.font = "700 21px 'Segoe UI', sans-serif";
+      ctx.fillText("Click to enter the bedroom", W / 2, H * 0.3 + 136);
+    }
     if (state.mode === "run" && state.bannerTimer > 0) {
       ctx.fillStyle = "rgba(10,8,4,0.45)";
       ctx.fillRect(0, H * 0.36, W, 106);
@@ -686,7 +699,10 @@
   window.addEventListener("keydown", function (ev) {
     if (["ArrowLeft", "ArrowRight", "ArrowUp", "ArrowDown", "Space"].indexOf(ev.code) !== -1) ev.preventDefault();
     keys[ev.code] = true;
-    if (ev.code === "Space") fire();
+    if (ev.code === "Space") {
+      if (state.mode === "title") startGame();
+      else fire();
+    }
   });
   window.addEventListener("keyup", function (ev) { keys[ev.code] = false; });
   function canvasPoint(ev) {
@@ -700,10 +716,12 @@
   canvas.addEventListener("mousedown", function (ev) {
     var p = canvasPoint(ev);
     mouse.x = p.x; mouse.y = p.y; mouse.seen = true;
+    if (state.mode === "title") { startGame(); return; }
     fireAt(p.x, p.y);
   });
   canvas.addEventListener("touchstart", function (ev) {
     ev.preventDefault();
+    if (state.mode === "title") { startGame(); return; }
     var r = canvas.getBoundingClientRect();
     var x = (ev.touches[0].clientX - r.left) / r.width;
     if (x < 0.38) state.touchSteer = -1;
@@ -717,9 +735,8 @@
   });
 
   reset();
-  $("overlay-title").textContent = T.title;
-  $("overlay-text").textContent = T.tagline + " You are " + T.heroName + ". Your weapon: the " + T.weaponName + ".";
-  $("overlay-btn").textContent = T.startLabel;
+  $("overlay").classList.add("hidden");
+  $("hud").classList.remove("hidden");
   $("controls-note").textContent = "A / D or arrow keys steer · move the mouse to aim the gavel & click the slop itself · Space swings at your lane · on touch screens, hold the left or right side to steer, tap the middle to swing";
   requestAnimationFrame(loop);
 })();
