@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Rat Room Tycoon — wireframe</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: "Segoe UI", system-ui, sans-serif; background: #0d0a06; color: #f3e9d2; display: flex; justify-content: center; padding: 16px 10px 34px; }
+  #wrap { width: 960px; max-width: 100%; }
+  .hidden { display: none !important; }
+  header { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 10px; }
+  header h1 { font-size: 1.5rem; letter-spacing: 0.06em; color: #ffb35e; }
+  header .clock { color: #9b8c68; font-size: 0.9rem; }
+  #meters { display: flex; gap: 14px; flex-wrap: wrap; background: #1a1409; border: 1px solid #4a3a1c; border-radius: 10px; padding: 10px 14px; margin-bottom: 10px; font-size: 0.9rem; }
+  .meter { display: flex; align-items: center; gap: 7px; }
+  .meter b { color: #ffb35e; }
+  .bar { width: 110px; height: 11px; background: #3a2c14; border-radius: 6px; overflow: hidden; }
+  .bar > div { height: 100%; transition: width 0.3s ease; }
+  #m-aud { background: #7fae4c; } #m-pause { background: #b06fc0; } #m-mess { background: #ae4c4c; }
+  #room { display: grid; grid-template-columns: 150px 1fr 210px; gap: 10px; }
+  .panel { background: #171208; border: 1px solid #4a3a1c; border-radius: 10px; padding: 12px; }
+  .panel h3 { font-size: 0.78rem; letter-spacing: 0.12em; color: #9b8c68; margin-bottom: 8px; }
+  #props .prop { font-size: 0.88rem; padding: 5px 0; border-bottom: 1px dashed #33270f; }
+  #props .prop:last-child { border-bottom: none; }
+  #rat { margin-top: 10px; font-size: 0.88rem; color: #d8c9a3; }
+  #monitor { background: #0a0805; border: 3px solid #33270f; border-radius: 8px; padding: 16px; min-height: 218px; display: flex; flex-direction: column; gap: 8px; }
+  #clip-kind { font-size: 0.75rem; letter-spacing: 0.14em; color: #9b8c68; }
+  #clip-title { font-size: 1.35rem; font-weight: 700; color: #f3e9d2; line-height: 1.25; }
+  #clip-flags { list-style: none; }
+  #clip-flags li { font-size: 0.92rem; color: #e0a3a3; padding: 2px 0; }
+  #clip-flags li.good { color: #a3d18a; }
+  #clip-note { font-size: 0.9rem; font-style: italic; color: #d8c9a3; }
+  #desk { text-align: center; color: #6b5a38; font-size: 0.8rem; padding-top: 6px; letter-spacing: 0.2em; }
+  #chat { height: 262px; overflow: hidden; display: flex; flex-direction: column; justify-content: flex-end; gap: 5px; font-size: 0.83rem; }
+  #chat div { line-height: 1.3; }
+  #chat .u { color: #ffb35e; font-weight: 600; }
+  #chat .bad { color: #e0a3a3; } #chat .good { color: #a3d18a; }
+  #reactions { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 12px; }
+  #reactions button, #side-actions button {
+    flex: 1; min-width: 140px; padding: 13px 10px; font-size: 0.98rem; font-weight: 700; cursor: pointer;
+    background: #241a0c; color: #f3e9d2; border: 1px solid #7a5c22; border-radius: 9px;
+  }
+  #reactions button:hover, #side-actions button:hover { background: #33250f; }
+  #reactions button.rant { background: #4a2c14; border-color: #ffb35e; color: #ffb35e; }
+  #side-actions { display: flex; gap: 10px; margin-top: 10px; }
+  #side-actions button { flex: 1; font-weight: 600; }
+  #clipcard { margin-top: 14px; background: #1a1409; border: 2px solid #ffb35e; border-radius: 12px; padding: 20px; text-align: center; }
+  #clipcard h2 { color: #ffb35e; letter-spacing: 0.05em; margin-bottom: 8px; }
+  #clipcard p { line-height: 1.6; color: #e8dcc0; white-space: pre-line; }
+  @media (max-width: 720px) { #room { grid-template-columns: 1fr; } #chat { height: 150px; } }
+</style>
+</head>
+<body>
+<div id="wrap">
+  <header>
+    <h1>RAT ROOM TYCOON</h1>
+    <div class="clock">WIREFRAME · Hour <span id="hour">1</span> of the stream that never ends</div>
+  </header>
+
+  <div id="meters">
+    <div class="meter">Audience <b id="aud-num">412</b><div class="bar"><div id="m-aud" style="width:41%"></div></div></div>
+    <div class="meter">Pause meter <div class="bar"><div id="m-pause" style="width:0%"></div></div></div>
+    <div class="meter">Room mess <div class="bar"><div id="m-mess" style="width:8%"></div></div></div>
+    <div class="meter">Clips judged <b id="judged">0 / 10</b></div>
+  </div>
+
+  <div id="room">
+    <div class="panel" id="props">
+      <h3>THE ROOM</h3>
+      <div class="prop">Energy drink cans: <b id="p-cans">3</b></div>
+      <div class="prop">Plates in the sink: <b id="p-plates">1</b></div>
+      <div class="prop">Laundry chair: <b id="p-chair">warming up</b></div>
+      <div class="prop">Cable situation: <b id="p-cables">regrettable</b></div>
+      <div id="rat" class="hidden">A rat is watching the stream from the laundry chair. He seems supportive.</div>
+    </div>
+
+    <div class="panel">
+      <h3>ON THE MONITOR</h3>
+      <div id="monitor">
+        <div id="clip-kind"></div>
+        <div id="clip-title"></div>
+        <ul id="clip-flags"></ul>
+        <div id="clip-note"></div>
+      </div>
+      <div id="desk">— THE DESK OF A PROFESSIONAL —</div>
+    </div>
+
+    <div class="panel">
+      <h3>CHAT</h3>
+      <div id="chat"></div>
+    </div>
+  </div>
+
+  <div id="reactions">
+    <button data-r="deadpan">Deadpan</button>
+    <button data-r="hype">Hype it</button>
+    <button data-r="garbage">"This is garbage"</button>
+    <button data-r="rant" class="rant">Pause &amp; rant (10 min)</button>
+  </div>
+  <div id="side-actions">
+    <button id="btn-clean">Clean the room (costs stream time)</button>
+    <button id="btn-end" class="hidden">End stream &amp; get the clip card</button>
+  </div>
+
+  <div id="clipcard" class="hidden">
+    <h2>CLIP CARD</h2>
+    <p id="clipcard-text"></p>
+  </div>
+</div>
+
+<script>
+(function () {
+  "use strict";
+  function $(id) { return document.getElementById(id); }
+  function pick(a) { return a[Math.floor(Math.random() * a.length)]; }
+
+  var CLIPS = [
+    { kind: "GAME PITCH", title: "Open World Tower Climber IX: Deluxe Battle Pass Edition", quality: "slop",
+      flags: ["40 GB day-one patch", "$20 horse, sold separately", "Three pre-order tiers, none explained"], note: "The trailer is 90% logo." },
+    { kind: "TRAILER", title: "A lighthouse keeper & his dog, alone with the fog", quality: "banger",
+      flags: [], good: ["Made by four people", "No store page tricks, just the game"], note: "Chat has gone quiet. The good kind." },
+    { kind: "MMO NEWS", title: "Starfall Kingdoms Online: Echoes of the Grind", quality: "mid",
+      flags: ["Level cap up by 5", "The big raid is last year's raid, recolored"], note: "A made-up MMO, so the jokes are safe." },
+    { kind: "GAME PITCH", title: "Crypto Kartz Nitro: Wallet Required", quality: "slop",
+      flags: ["Every kart is an NFT", "You do not own the kart", "The kart owns you"], note: "The whitepaper is longer than the game." },
+    { kind: "CLIP", title: "A farming sim where the crops file taxes", quality: "banger",
+      flags: [], good: ["The turnips have an accountant", "Cozy, weird, honest about it"], note: "Nobody expected the turnips to go this hard." },
+    { kind: "GAME PITCH", title: "Tower Defense: Season Pass Royale", quality: "slop",
+      flags: ["Ads inside a paid game", "The towers level up slower than last season"], note: "The pass has a pass." },
+    { kind: "TRAILER", title: "Patch notes read aloud for 3 minutes", quality: "mid",
+      flags: ["It is just a man reading patch notes"], note: "A 3-minute video. Plenty of room to make it 40." },
+    { kind: "GAME PITCH", title: "Grand Theft Slop", quality: "banger",
+      flags: [], good: ["Rats are friends", "The coupe has seen things"], note: "Wait. This one is ours." }
+  ];
+
+  var CHAT = {
+    good: [["clipper99", "HE CALLED IT"], ["mod_mara", "correct take, rare"], ["lurker_prime", "W streamer"], ["donofan", "clip it. CLIP IT."]],
+    bad: [["backseater", "??? this take is cooked"], ["mod_mara", "chat is turning on you"], ["xXraiderXx", "he praised the horse armor one. unbelievable"], ["lurker_prime", "L take"]],
+    rant: [["clipper99", "he paused. ITS HAPPENING"], ["backseater", "3 minute video btw"], ["donofan", "let him cook"], ["mod_mara", "unpause. UNPAUSE."]],
+    idle: [["lurker_prime", "day 412 of asking about the rat"], ["xXraiderXx", "the room is a health code violation"], ["donofan", "clean the room challenge when"], ["clipper99", "that plate stack is load-bearing"]]
+  };
+
+  var S = { aud: 412, pause: 0, mess: 8, judged: 0, idx: 0, cans: 3, plates: 1, cleans: 0, rants: 0, best: 0 };
+
+  function chatLine(kind) {
+    var pool = CHAT[kind] || CHAT.idle;
+    var c = pick(pool);
+    var d = document.createElement("div");
+    d.innerHTML = '<span class="u">' + c[0] + ":</span> " + c[1];
+    if (kind === "bad") d.classList.add("bad");
+    if (kind === "good") d.classList.add("good");
+    var box = $("chat");
+    box.appendChild(d);
+    while (box.children.length > 9) box.removeChild(box.firstChild);
+  }
+
+  function render() {
+    var c = CLIPS[S.idx % CLIPS.length];
+    $("clip-kind").textContent = c.kind + " · #" + (S.judged + 1);
+    $("clip-title").textContent = c.title;
+    var ul = $("clip-flags");
+    ul.innerHTML = "";
+    (c.flags || []).forEach(function (f) { var li = document.createElement("li"); li.textContent = "⚑ " + f; ul.appendChild(li); });
+    (c.good || []).forEach(function (f) { var li = document.createElement("li"); li.className = "good"; li.textContent = "✓ " + f; ul.appendChild(li); });
+    $("clip-note").textContent = c.note;
+    $("aud-num").textContent = S.aud;
+    $("m-aud").style.width = Math.min(100, S.aud / 10) + "%";
+    $("m-pause").style.width = S.pause + "%";
+    $("m-mess").style.width = S.mess + "%";
+    $("judged").textContent = S.judged + " / 10";
+    $("hour").textContent = 1 + S.judged * 1;
+    $("p-cans").textContent = S.cans;
+    $("p-plates").textContent = S.plates;
+    $("p-chair").textContent = S.mess > 70 ? "occupied" : (S.mess > 40 ? "critical mass" : "warming up");
+    $("rat").classList.toggle("hidden", S.mess < 55);
+    $("btn-end").classList.toggle("hidden", S.judged < 10);
+  }
+
+  function react(r) {
+    if (S.judged >= 10) return;
+    var c = CLIPS[S.idx % CLIPS.length];
+    var delta = 0, kind = "idle";
+    if (r === "garbage") {
+      if (c.quality === "slop") { delta = 90 + c.flags.length * 25; kind = "good"; }
+      else if (c.quality === "banger") { delta = -140; kind = "bad"; }
+      else { delta = 25; kind = "good"; }
+    } else if (r === "hype") {
+      if (c.quality === "banger") { delta = 110; kind = "good"; }
+      else if (c.quality === "slop") { delta = -160; kind = "bad"; }
+      else { delta = 30; kind = "idle"; }
+    } else if (r === "deadpan") {
+      delta = c.quality === "banger" ? -30 : 18;
+      kind = delta < 0 ? "bad" : "idle";
+    } else if (r === "rant") {
+      S.rants += 1;
+      S.pause = Math.min(100, S.pause + 45);
+      if (S.pause >= 100) { delta = -120; kind = "bad"; S.pause = 30; }
+      else if (c.quality === "mid") { delta = -45; kind = "bad"; }
+      else { delta = 150; kind = "rant"; }
+    }
+    S.aud = Math.max(40, S.aud + delta);
+    S.best = Math.max(S.best, S.aud);
+    S.judged += 1;
+    S.idx += 1;
+    S.cans += 1;
+    if (S.judged % 2 === 0) S.plates += 1;
+    S.mess = Math.min(100, S.mess + 7);
+    if (S.mess >= 92) { S.aud = Math.max(40, S.aud - 60); chatLine("bad"); }
+    S.pause = Math.max(0, S.pause - 12);
+    chatLine(kind);
+    if (Math.random() < 0.5) chatLine("idle");
+    render();
+  }
+
+  document.querySelectorAll("#reactions button").forEach(function (b) {
+    b.addEventListener("click", function () { react(b.getAttribute("data-r")); });
+  });
+  $("btn-clean").addEventListener("click", function () {
+    if (S.judged >= 10) return;
+    S.mess = 5; S.cans = 0; S.plates = 0; S.cleans += 1;
+    S.aud = Math.max(40, S.aud - 45);
+    S.judged += 1; S.idx += 1;
+    chatLine("idle");
+    render();
+  });
+  $("btn-end").addEventListener("click", function () {
+    var hours = 1 + S.judged;
+    $("clipcard-text").textContent =
+      "Streamed " + hours + " hours, cleaned " + (S.cleans === 0 ? "nothing" : S.cleans + (S.cleans === 1 ? " time" : " times")) + ".\n" +
+      "Peak audience " + S.best + " · Rants: " + S.rants + " · Final mess: " + S.mess + "%\n" +
+      (S.mess >= 55 ? "The rat stayed for the whole stream. He is family now." : "The rat never showed. The room was too clean to be interesting.");
+    $("clipcard").classList.remove("hidden");
+    $("clipcard").scrollIntoView({ behavior: "smooth" });
+  });
+
+  chatLine("idle"); chatLine("idle");
+  render();
+})();
+</script>
+</body>
+</html>
