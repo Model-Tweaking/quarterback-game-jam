@@ -31,4 +31,11 @@ How a human & his AI team enter a game jam, documented as it happens. Every entr
 - All JS syntax-checked; the full text passed the house-style grep (zero hits) before commit.
 - Packet 001 out to Gem (dev lane): Levels 3 & 4 content, 12 more events, 6 more Gatekeeper lines — exact schema, tuning bands & acceptance checks spelled out. His lane, his volume; Muse integrates after line-by-line review.
 - Capacity note: Gem's API is a $10 monthly credit (refreshed today), Grok's cap is spent deliberately, Muse's tokens stay earmarked. Time is the constraint, exactly as Chris called it on Day 0.
+### Jan 1, 2027 — Pass 2: the pivot (same day, by design)
+
+- Chris played Pass 1, then redirected the whole concept in one conversation: drop the dev-team premise, play **as Asmongold**, move like early Doom, blast the slop. The reason is bigger than the jam: the built game is the **showcase for a sellable product** — branded engagement games on a reusable chassis, re-skinned per brand, sold by Chris & built by the team in volume.
+- Binding rule adopted: **engine & theme stay separate**. Everything brand-specific lives in the theme pack; the engine is brand-blind. A re-skin is a content job, never a rebuild.
+- Pass 2 built the same day (Muse, production lane): `v2/` — a raycaster engine (grid map, DDA walls, billboard sprites, hitscan gavel, wave escalation) + the Asmongold theme pack (hero, three slop enemy types, quips, office floor plan with the golden Gatekeeper door). Syntax-checked, grep-clean, playable in chat within the hour.
+- Pass 1 (the card game) stands as the control group. Nothing was deleted; pivots are cheaper when the old road stays on the map.
+- Gem's Packet 001 (dev-team content) is held & will be re-briefed once the new shape survives playtesting. No lane effort wasted beyond a draft.
 - **Cost of the first pass: $0 cash.** One fraction-of-a-cent Gemini API test call against the monthly credit; zero xAI spend (the test calls stalled in the proxy & never reached xAI); one focused Muse session & about an hour of Chris's morning in short bursts. The lean-budget posture is not a slogan so far — it is the receipt.

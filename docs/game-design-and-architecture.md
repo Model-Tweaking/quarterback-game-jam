@@ -1,6 +1,22 @@
 # Quarterback — Game Design & Architecture
 Asmongold AI Game Jam · working doc v0.1 · Dec 31, 2026 (pre-jam: ideas & planning only — no game code before Jan 1, 12:00 AM CT)
 
+---
+
+## v0.2 — Jan 1, 2027: the pivot (supersedes the concept below; the method sections still apply)
+
+Chris redirected the concept on Day 1 after playing the v0.1 card build:
+
+- **You are Asmongold.** The dev-team premise is dropped. The player is the judge himself.
+- **Movement is early-Doom**: a first-person raycast corridor. WASD + arrow-key turning, Space or click to swing.
+- **The action is blasting**: waves of slop submissions (AI Slop, Asset Flips, Crypto Grifts) pour in & the player drops them with the Gavel of Judgment before they breach.
+- **Why**: the ultimate goal (Chris, Jan 1) is bigger than the jam. The built game is the **showcase for a sellable product** — branded engagement games on a reusable chassis. Brands get the same engine re-skinned with their hero, enemies & lines. Chris sells them; Muse builds them with him, in volume.
+- **Binding design rule**: engine & theme stay separate. Everything brand-specific (hero, enemies, quips, colors, floor plan) lives in `v2/theme.js`. The engine reads only that file's contract. A re-skin is a content job, never a rebuild.
+- **Status of v0.1**: the card game (root files) stands as Pass 1 — a complete, playable experiment & the control group for this pivot. The v0.2 prototype lives in `v2/`. Gem's Packet 001 (dev-team content) is held; a re-brief follows once the v0.2 shape survives playtesting.
+- **Open questions for playtest**: does raycast movement feel right at this speed? Is hitscan gavel play fun for 30 minutes with wave escalation alone? What replaces the level structure — endless waves, or judged "finalist" rounds every few waves?
+
+---
+
 ## The pitch
 You are the human quarterback of an AI dev team. Your agents are brilliant & completely out of control: ask for a landing page & someone starts building a space station. Your job is to scope, reject, redirect & ship — before the budget & the deadline bleed out. At the end of each level, **Asmongold presides as gatekeeper**: if the build is worthy, it advances. If it is scope-creep slop, it dies in front of the king.
 
