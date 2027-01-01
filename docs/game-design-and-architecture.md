@@ -24,6 +24,20 @@ Why this wins its audience: the player *is* Asmongold's viewer — he literally 
 - End-of-level judgment: Asmongold weighs what you shipped — on-brief, on-time, on-budget — in his voice: blunt, funny, fair. Worthy → next level. Slop → rejection cutscene & retry.
 - Progression hook: later levels add agent personalities (the Overbuilder, the Refactor Gremlin, the Yes-Man who agrees to every client change) & multi-agent pile-ups where two agents merge their overbuilds into one mega-slop.
 
+## Writing plan (dialog & story)
+
+There is no cinematic storyline & no branching novel. The writing *is* the content. All of it is short-form card text:
+
+- **Client briefs** — 8 short paragraphs, one per level. Plain setup, no drama.
+- **Agent pitches** — the biggest pile. One or two lines each, written per agent personality (the Overbuilder, the Refactor Gremlin, the Yes-Man, the Free One). Volume comes from variations, not length.
+- **Event cards** — 20–30 one-liners with a mechanical effect (the 2 AM refactor, the client's "one small change").
+- **Gatekeeper judgments** — pass & fail lines per level plus a generic pool. These carry the trailer, so they get the most care: blunt, funny, fair, affectionate parody of the host's public persona — never mean, never a deepfake of anything private.
+- **UI microcopy** — buttons, meter labels, win/lose screens. An hour's work, total.
+
+Who writes it: Gem & Grok draft in bulk from packets (personality sheets & tone rules set by Muse, approved by Chris). Free ChatGPT gut-checks. Muse edits every line for house style before it enters the data tables — in-game text is published content, so the "&" rule applies to it. Chris approves tone, especially the Gatekeeper's.
+
+When: inside the window. Character concepts & tone notes are pre-jam ideas (allowed); the actual lines are game content & get written from Jan 1, same as code.
+
 ## Win / length
 - A run of ~8 levels with rising chaos lands at 30+ minutes with retries & alternate pitches — meets the jam's gameplay minimum without padding: replay value comes from randomized pitches & events, not grind.
 
