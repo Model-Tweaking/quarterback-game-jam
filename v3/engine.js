@@ -16,8 +16,53 @@
   var DIR = -Math.PI / 2; // always facing the door (north)
 
   var player, enemies, keys, state, zbuf;
+  var particles = [], floaters = [];
   var mouse = { x: W / 2, y: H * 0.78, seen: false };
+  var audioCtx = null;
   var lastTime = 0;
+
+  // Tiny synthesized effects — no audio assets, so a re-skin stays one file deep.
+  function sfx(kind) {
+    try {
+      if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+      if (audioCtx.state === "suspended") audioCtx.resume();
+      var t0 = audioCtx.currentTime;
+      if (kind === "kill") {
+        var osc = audioCtx.createOscillator(), gain = audioCtx.createGain();
+        osc.type = "square";
+        osc.frequency.setValueAtTime(320, t0);
+        osc.frequency.exponentialRampToValueAtTime(55, t0 + 0.16);
+        gain.gain.setValueAtTime(0.12, t0);
+        gain.gain.exponentialRampToValueAtTime(0.001, t0 + 0.18);
+        osc.connect(gain); gain.connect(audioCtx.destination);
+        osc.start(t0); osc.stop(t0 + 0.2);
+      } else {
+        var o2 = audioCtx.createOscillator(), g2 = audioCtx.createGain();
+        o2.type = "square";
+        o2.frequency.setValueAtTime(190, t0);
+        g2.gain.setValueAtTime(0.07, t0);
+        g2.gain.exponentialRampToValueAtTime(0.001, t0 + 0.05);
+        o2.connect(g2); g2.connect(audioCtx.destination);
+        o2.start(t0); o2.stop(t0 + 0.06);
+      }
+    } catch (e) { /* sound is a garnish, never a blocker */ }
+  }
+
+  function burst(g, color, count, power) {
+    var cx = g.screenX, cy = g.y0 + g.size / 2;
+    for (var i = 0; i < count; i++) {
+      var a = Math.random() * 6.283, sp = (0.3 + Math.random() * 0.7) * power;
+      particles.push({
+        x: cx + (Math.random() - 0.5) * g.size * 0.5,
+        y: cy + (Math.random() - 0.5) * g.size * 0.5,
+        vx: Math.cos(a) * sp, vy: Math.sin(a) * sp - power * 0.35,
+        life: 0, max: 0.35 + Math.random() * 0.25,
+        color: Math.random() < 0.3 ? "#ffffff" : color,
+        size: 3 + Math.random() * Math.max(4, g.size * 0.09)
+      });
+    }
+    if (particles.length > 220) particles.splice(0, particles.length - 220);
+  }
 
   function $(id) { return document.getElementById(id); }
   function clamp(v, lo, hi) { return Math.max(lo, Math.min(hi, v)); }
@@ -50,8 +95,10 @@
   function reset() {
     player = { x: T.playerStart.x, y: T.playerStart.y, health: 100, score: 0, recoil: 0, bob: 0, traveled: 0 };
     enemies = [];
+    particles = [];
+    floaters = [];
     keys = {};
-    state = { mode: "title", level: 1, fireCooldown: 0, bannerTimer: 0, spawnIn: 6, quip: "", touchSteer: 0 };
+    state = { mode: "title", level: 1, fireCooldown: 0, bannerTimer: 0, spawnIn: 6, quip: "", touchSteer: 0, shake: 0 };
     zbuf = new Array(W);
   }
 
@@ -97,6 +144,19 @@
     if (state.mode === "title" || state.mode === "over") return;
     state.fireCooldown = Math.max(0, state.fireCooldown - dt);
     player.recoil = Math.max(0, player.recoil - dt * 6);
+    state.shake = Math.max(0, state.shake - dt * 5);
+    for (var pi = particles.length - 1; pi >= 0; pi--) {
+      var p = particles[pi];
+      p.life += dt;
+      if (p.life >= p.max) { particles.splice(pi, 1); continue; }
+      p.x += p.vx * dt; p.y += p.vy * dt; p.vy += 620 * dt;
+    }
+    for (var fi = floaters.length - 1; fi >= 0; fi--) {
+      var f = floaters[fi];
+      f.life += dt;
+      f.y -= 46 * dt;
+      if (f.life >= f.max) floaters.splice(fi, 1);
+    }
 
     if (state.mode === "banner") {
       state.bannerTimer -= dt;
@@ -171,14 +231,23 @@
   }
 
   function strike(best) {
-    if (best) {
-      best.hp -= 1;
-      best.flash = 0.12;
-      if (best.hp <= 0) {
-        player.score += best.type.score;
-        state.quip = pick(T.hitQuips) + "  — " + best.type.name + " removed. +" + best.type.score;
-        enemies.splice(enemies.indexOf(best), 1);
+    if (!best) return;
+    var g = spriteGeom(best);
+    best.hp -= 1;
+    best.flash = 0.12;
+    if (best.hp <= 0) {
+      player.score += best.type.score;
+      state.quip = pick(T.hitQuips) + "  — " + best.type.name + " removed. +" + best.type.score;
+      if (g) {
+        burst(g, best.type.color, 18, 260);
+        floaters.push({ x: g.screenX, y: g.y0 + g.size * 0.3, life: 0, max: 0.9, text: "+" + best.type.score });
       }
+      state.shake = 1;
+      sfx("kill");
+      enemies.splice(enemies.indexOf(best), 1);
+    } else {
+      if (g) burst(g, best.type.color, 6, 150);
+      sfx("hit");
     }
   }
 
@@ -240,6 +309,11 @@
       var yy = H / 2 + t * t * (H / 2);
       ctx.fillRect(0, yy, W, Math.max(2, t * 7));
     }
+    ctx.save();
+    if (state && state.shake > 0) {
+      var mag = state.shake * 5;
+      ctx.translate((Math.random() - 0.5) * mag, (Math.random() - 0.5) * mag);
+    }
     var step = 2;
     for (var col = 0; col < W; col += step) {
       var camX = 2 * col / W - 1;
@@ -257,6 +331,8 @@
     }
     drawSprites();
     drawWeapon();
+    drawEffects();
+    ctx.restore();
     if (state.mode === "banner") {
       ctx.fillStyle = "rgba(10,8,4,0.45)";
       ctx.fillRect(0, H * 0.36, W, 92);
@@ -352,6 +428,25 @@
       ctx.fillRect(-58, -128, 116, 12);
     }
     ctx.restore();
+  }
+
+  function drawEffects() {
+    particles.forEach(function (p) {
+      var a = 1 - p.life / p.max;
+      ctx.globalAlpha = a;
+      ctx.fillStyle = p.color;
+      ctx.fillRect(p.x - p.size / 2, p.y - p.size / 2, p.size, p.size);
+    });
+    ctx.globalAlpha = 1;
+    floaters.forEach(function (f) {
+      var a = 1 - f.life / f.max;
+      ctx.globalAlpha = a;
+      ctx.fillStyle = T.colors.accent;
+      ctx.font = "700 26px 'Segoe UI', sans-serif";
+      ctx.textAlign = "center";
+      ctx.fillText(f.text, f.x, f.y);
+    });
+    ctx.globalAlpha = 1;
   }
 
   function updateHud() {
