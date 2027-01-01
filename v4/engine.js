@@ -40,6 +40,7 @@
         o.start(t0 + when); o.stop(t0 + when + dur + 0.02);
       }
       if (kind === "kill") tone("square", 300, 50, 0.16, 0.11, 0);
+      else if (kind === "boost") tone("sawtooth", 110, 320, 0.28, 0.06, 0);
       else if (kind === "hit") tone("square", 180, null, 0.05, 0.07, 0);
       else if (kind === "horn") { tone("square", 349, null, 0.14, 0.09, 0); tone("square", 440, null, 0.14, 0.09, 0); }
       else if (kind === "siren") { tone("square", 660, null, 0.11, 0.08, 0); tone("square", 880, null, 0.11, 0.08, 0.12); tone("square", 660, null, 0.11, 0.08, 0.24); }
@@ -60,7 +61,7 @@
     particles = [];
     floaters = [];
     keys = {};
-    state = { mode: "title", level: 1, stars: 0, distance: 0, scroll: 0, spawnTimer: 0.8, ratTimer: 4, bannerTimer: 0, quip: "", shake: 0, hornCd: 0, hornRing: 0, starFlash: 0, overCause: "", touchSteer: 0 };
+    state = { mode: "title", level: 1, stars: 0, distance: 0, scroll: 0, spawnTimer: 0.8, ratTimer: 4, bannerTimer: 0, quip: "", shake: 0, boostT: 0, boostCd: 0, dustT: 0, starFlash: 0, overCause: "", touchSteer: 0 };
   }
 
   function speed() { return RUN.baseSpeed + (state.level - 1) * RUN.speedPerLevel; }
@@ -103,18 +104,19 @@
     });
   }
 
-  function honk() {
-    if (state.mode !== "run" || state.hornCd > 0) return;
-    state.hornCd = 0.35;
-    state.hornRing = 1;
-    sfx("horn");
-    entities.forEach(function (e) {
-      var dx = e.x - car.x, dy = e.y - car.y;
-      var d = Math.hypot(dx, dy);
-      if (d > 140) return;
-      if (e.friend) { if (!e.boosted) { e.vx *= 1.7; e.boosted = true; } }
-      else e.x = clamp(e.x + (dx >= 0 ? 44 : -44), RX + 20, RX + ROAD_W - 20);
-    });
+  // The click verb for this mode: a short boost. Catch the grift, close the gap, live a little.
+  function boost() {
+    if (state.mode !== "run" || state.boostCd > 0) return;
+    state.boostT = 0.45;
+    state.boostCd = 0.8;
+    sfx("boost");
+  }
+
+  // What is under the coupe right now decides how fast the world goes.
+  function terrainAt(x) {
+    if (x >= RX && x <= RX + ROAD_W) return 1;
+    if (x >= RX - 30 && x <= RX + ROAD_W + 30) return 0.92;
+    return 0.62;
   }
 
   function gameOver(cause) {
@@ -128,15 +130,24 @@
 
   function update(dt) {
     if (state.mode === "title" || state.mode === "over") return;
-    state.hornCd = Math.max(0, state.hornCd - dt);
-    state.hornRing = Math.max(0, state.hornRing - dt * 2.6);
+    state.boostT = Math.max(0, state.boostT - dt);
+    state.boostCd = Math.max(0, state.boostCd - dt);
     state.starFlash = Math.max(0, state.starFlash - dt * 1.6);
     state.shake = Math.max(0, state.shake - dt * 5);
     state.bannerTimer = Math.max(0, state.bannerTimer - dt);
 
-    var spd = speed();
+    var terrain = terrainAt(car.x);
+    var spd = speed() * terrain * (state.boostT > 0 ? 1.7 : 1);
     state.distance += spd * dt;
     state.scroll += spd * dt;
+    if (terrain < 0.7) {
+      state.shake = Math.max(state.shake, 0.22);
+      state.dustT -= dt;
+      if (state.dustT <= 0) {
+        state.dustT = 0.06;
+        particles.push({ x: car.x + (Math.random() - 0.5) * 30, y: car.y + CAR_H / 2, vx: (Math.random() - 0.5) * 30, vy: 60, life: 0, max: 0.4, color: "#7a6a4a", size: 4 + Math.random() * 5 });
+      }
+    }
 
     // Steering: keys, mouse, or touch — the car is the cursor's business.
     var steer = 0;
@@ -152,7 +163,7 @@
     } else {
       car.vx = 0;
     }
-    car.x = clamp(car.x, RX + CAR_W / 2 + 4, RX + ROAD_W - CAR_W / 2 - 4);
+    car.x = clamp(car.x, 178, W - 178);
 
     state.spawnTimer -= dt;
     if (state.spawnTimer <= 0) { spawnEnemy(); state.spawnTimer = spawnGap() * (0.7 + Math.random() * 0.6); }
@@ -235,8 +246,8 @@
     // City ground: grass shoulders, then building blocks on both sides.
     ctx.fillStyle = T.colors.grass;
     ctx.fillRect(0, 0, W, H);
-    drawBuildings(0, RX - 26);
-    drawBuildings(RX + ROAD_W + 26, W);
+    drawBuildings(0, RX - 84);
+    drawBuildings(RX + ROAD_W + 84, W);
     ctx.fillStyle = T.colors.sidewalk;
     ctx.fillRect(RX - 26, 0, 26, H);
     ctx.fillRect(RX + ROAD_W, 0, 26, H);
@@ -388,12 +399,15 @@
   }
 
   function drawCar() {
-    if (state.hornRing > 0) {
-      ctx.strokeStyle = "rgba(255,179,94," + state.hornRing * 0.6 + ")";
+    if (state.boostT > 0) {
+      ctx.strokeStyle = "rgba(240,240,240,0.35)";
       ctx.lineWidth = 3;
-      ctx.beginPath();
-      ctx.arc(car.x, car.y, (1 - state.hornRing) * 130 + 30, 0, 6.29);
-      ctx.stroke();
+      [-30, -14, 14, 30].forEach(function (off) {
+        ctx.beginPath();
+        ctx.moveTo(car.x + off, car.y + 30);
+        ctx.lineTo(car.x + off, car.y + 30 + state.boostT * 120);
+        ctx.stroke();
+      });
     }
     ctx.save();
     ctx.translate(car.x, car.y);
@@ -468,7 +482,7 @@
   window.addEventListener("keydown", function (ev) {
     if (["ArrowLeft", "ArrowRight", "ArrowUp", "ArrowDown", "Space"].indexOf(ev.code) !== -1) ev.preventDefault();
     keys[ev.code] = true;
-    if (ev.code === "Space") honk();
+    if (ev.code === "Space" || ev.code === "KeyW" || ev.code === "ArrowUp") boost();
   });
   window.addEventListener("keyup", function (ev) { keys[ev.code] = false; });
   function canvasPoint(ev) {
@@ -476,14 +490,14 @@
     return { x: (ev.clientX - r.left) * (W / r.width), y: (ev.clientY - r.top) * (H / r.height) };
   }
   canvas.addEventListener("mousemove", function (ev) { var p = canvasPoint(ev); mouse.x = p.x; mouse.seen = true; });
-  canvas.addEventListener("mousedown", function () { honk(); });
+  canvas.addEventListener("mousedown", function () { boost(); });
   canvas.addEventListener("touchstart", function (ev) {
     ev.preventDefault();
     var r = canvas.getBoundingClientRect();
     var x = (ev.touches[0].clientX - r.left) / r.width;
     if (x < 0.38) state.touchSteer = -1;
     else if (x > 0.62) state.touchSteer = 1;
-    else honk();
+    else boost();
   }, { passive: false });
   canvas.addEventListener("touchend", function () { state.touchSteer = 0; });
   $("overlay-btn").addEventListener("click", startGame);
@@ -492,6 +506,6 @@
   $("overlay-title").textContent = T.title;
   $("overlay-text").textContent = T.tagline + " You are " + T.heroName + ", behind the wheel of the " + T.vehicleName + ".";
   $("overlay-btn").textContent = T.startLabel;
-  $("controls-note").textContent = "A / D or arrow keys steer · the coupe follows your mouse too · Space or Click honks (scares rats, shoves slop) · splat slop, never rats — three stars & you are busted";
+  $("controls-note").textContent = "Back & forth steers — A / D, arrow keys, or your mouse · Click, Space, or W boosts · sidewalks are fair game, grass is slow & rough · splat slop, never rats — three stars & you are busted";
   requestAnimationFrame(loop);
 })();
