@@ -90,6 +90,33 @@
       { min: 0, name: "Chat Is Disappointed" }
     ],
 
+    // The Rat Room layer (merged Jan 1, 2027, Chris's call): every corridor judges
+    // one bloated submission, & the stream chat watches it happen.
+    pitches: [
+      "Open World Tower Climber IX: Deluxe Battle Pass Edition",
+      "Crypto Kartz Nitro: Wallet Required",
+      "Tower Defense: Season Pass Royale",
+      "Ultimate Card Empire 27",
+      "Idle Clicker Tycoon: Premium Idle Pack",
+      "Horse Armor: The Game",
+      "Grimdark Souls-like #441",
+      "A beloved PC classic, now on mobile with timers",
+      "Grand Theft Slop"
+    ],
+    chat: {
+      start: [["clipper99", "HE IS LIVE"], ["lurker_prime", "day 412 of the corridor"], ["donofan", "snacks ready"]],
+      kill: [["clipper99", "DENIED"], ["mod_mara", "correct"], ["lurker_prime", "he does not miss"], ["donofan", "CLIP IT"]],
+      dodge: [["backseater", "stepped around it??"], ["clipper99", "movement diff"], ["mod_mara", "smart. boring, but smart"]],
+      breach: [["xXraiderXx", "IT GOT THROUGH"], ["mod_mara", "unacceptable, his words"], ["lurker_prime", "the slop is winning"]],
+      ratSafe: [["donofan", "RAT RESPECTED"], ["clipper99", "the rat lives. we ride"], ["mod_mara", "correct priorities"]],
+      ratHit: [["backseater", "HE HIT THE RAT"], ["donofan", "unforgivable"], ["xXraiderXx", "calling the rat's lawyer"]],
+      verdictGreat: [["clipper99", "the door loves him"], ["mod_mara", "clean corridor. rare"]],
+      verdictOk: [["lurker_prime", "it passes. barely"], ["donofan", "mid corridor, honest work"]],
+      verdictRough: [["backseater", "the door saw the rat thing"], ["mod_mara", "rough. generous door"]],
+      win: [["clipper99", "CERTIFIED BANGER"], ["mod_mara", "the run stands"], ["donofan", "the rat is crying (proud)"]],
+      lose: [["backseater", "the slop prevails"], ["lurker_prime", "run it back"], ["mod_mara", "the corridor resets. it always resets"]]
+    },
+
     run: {
       baseSpeed: 2.7,        // tiles per second, level 1
       speedPerLevel: 0.35,

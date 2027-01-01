@@ -3,6 +3,12 @@ Asmongold AI Game Jam · working doc v0.1 · Dec 31, 2026 (pre-jam: ideas & plan
 
 ---
 
+## v0.7 — Jan 1, 2027: the fusion — Slop Hunt carries the Rat Room layer
+
+Chris, replying to the Slop Hunt build: "We want this one with all those comments I sent." Ruled & built the same morning: **the jam entry is Slop Hunt with the Rat Room creative layered in.** What crossed over: every corridor now judges one named bloated submission (the pitch slate runs on the banner & the verdict card); **stream chat** runs under the game & reacts as a character to kills, dodges, breaches, rat saves, rat hits & verdicts; the **room mess** climbs in the HUD as the run degrades the bedroom; every run ends on a **clip card** built from the run's own stats. Rat Room Tycoon (ratroom/) stands as its own built title — the product line now holds both shapes of the same judgment fantasy, & the archive holds the rest. Nothing about Slop Hunt's locked run structure (v0.4) changed; this is a layer, not a rebuild.
+
+---
+
 ## v0.6 — Jan 1, 2027: the Tycoon's run structure is LOCKED & built
 
 Rat Room Tycoon now exists as a full game at `ratroom/` (theme.js / engine.js split, same chassis discipline). **Run structure — LOCKED (Chris approved Jan 1, 2027):**
