@@ -16,6 +16,7 @@
   var DIR = -Math.PI / 2; // always facing the door (north)
 
   var player, enemies, keys, state, zbuf;
+  var mouse = { x: W / 2, y: H * 0.78, seen: false };
   var lastTime = 0;
 
   function $(id) { return document.getElementById(id); }
@@ -154,6 +155,34 @@
     updateHud();
   }
 
+  // Sprite geometry shared by the renderer & mouse targeting.
+  function spriteGeom(e) {
+    var dx = e.x - player.x, dy = e.y - player.y;
+    var dist = Math.hypot(dx, dy);
+    var ang = Math.atan2(dy, dx);
+    var diff = Math.atan2(Math.sin(ang - DIR), Math.cos(ang - DIR));
+    if (Math.abs(diff) > FOV / 2 + 0.35) return null;
+    var corrected = dist * Math.cos(diff);
+    if (corrected < 0.25) return null;
+    var size = H / corrected * 0.82;
+    var screenX = (0.5 + diff / FOV) * W;
+    var yBase = H / 2 + (H / corrected) / 2;
+    return { screenX: screenX, y0: yBase - size, size: size, dist: dist, corrected: corrected };
+  }
+
+  function strike(best) {
+    if (best) {
+      best.hp -= 1;
+      best.flash = 0.12;
+      if (best.hp <= 0) {
+        player.score += best.type.score;
+        state.quip = pick(T.hitQuips) + "  — " + best.type.name + " removed. +" + best.type.score;
+        enemies.splice(enemies.indexOf(best), 1);
+      }
+    }
+  }
+
+  // Keyboard swing: hits whatever is in your lane, right in front of you.
   function fire() {
     if (state.mode !== "run") return;
     if (state.fireCooldown > 0) return;
@@ -166,15 +195,28 @@
       if (Math.abs(e.x - player.x) > 0.88) return;
       if (rel < bestRel) { bestRel = rel; best = e; }
     });
-    if (best) {
-      best.hp -= 1;
-      best.flash = 0.12;
-      if (best.hp <= 0) {
-        player.score += best.type.score;
-        state.quip = pick(T.hitQuips) + "  — " + best.type.name + " removed. +" + best.type.score;
-        enemies.splice(enemies.indexOf(best), 1);
-      }
-    }
+    strike(best);
+  }
+
+  // Mouse swing: the gavel follows the pointer — click the slop itself.
+  function fireAt(px, py) {
+    if (state.mode !== "run") return;
+    if (state.fireCooldown > 0) return;
+    state.fireCooldown = 0.28;
+    player.recoil = 1;
+    var best = null, bestDist = 1e9, sawOutOfReach = false;
+    enemies.forEach(function (e) {
+      var g = spriteGeom(e);
+      if (!g) return;
+      if (px < g.screenX - g.size / 2 || px > g.screenX + g.size / 2) return;
+      if (py < g.y0 || py > g.y0 + g.size) return;
+      var rel = player.y - e.y;
+      if (rel > 4.5) { sawOutOfReach = true; return; }
+      if (rel < 0.25) return;
+      if (g.dist < bestDist) { bestDist = g.dist; best = e; }
+    });
+    if (!best && sawOutOfReach) state.quip = "Too far. Let it come to you.";
+    strike(best);
   }
 
   function gameOver() {
@@ -241,17 +283,12 @@
       return db - da;
     });
     sorted.forEach(function (e) {
-      var dx = e.x - player.x, dy = e.y - player.y;
-      var dist = Math.hypot(dx, dy);
-      var ang = Math.atan2(dy, dx);
-      var diff = Math.atan2(Math.sin(ang - DIR), Math.cos(ang - DIR));
-      if (Math.abs(diff) > FOV / 2 + 0.35) return;
-      var corrected = dist * Math.cos(diff);
-      if (corrected < 0.25) return;
-      var size = H / corrected * 0.82;
-      var screenX = (0.5 + diff / FOV) * W;
-      var yBase = H / 2 + (H / corrected) / 2;
-      var x0 = screenX - size / 2, y0 = yBase - size;
+      var g = spriteGeom(e);
+      if (!g) return;
+      var dist = g.dist, corrected = g.corrected;
+      var size = g.size;
+      var screenX = g.screenX;
+      var x0 = screenX - size / 2, y0 = g.y0;
       var centerCol = clamp(Math.floor(screenX), 0, W - 1);
       if (zbuf[centerCol] < corrected - 0.3 && dist > 1.2) return;
       var wob = Math.sin(performance.now() / 280 + e.wob) * size * 0.02;
@@ -288,19 +325,32 @@
   }
 
   function drawWeapon() {
-    var bobY = Math.sin(player.bob) * 5;
-    var rec = player.recoil * 16;
-    var cx = W / 2, baseY = H + rec * 0.4;
+    var rec = player.recoil;
     ctx.save();
-    ctx.translate(cx, baseY + bobY + rec);
-    ctx.rotate(-0.12 - player.recoil * 0.25);
-    ctx.fillStyle = "#6b4a2a";
-    ctx.fillRect(-9, -120, 18, 120);
-    ctx.fillStyle = T.colors.accent;
-    roundRect(-58, -168, 116, 52, 10);
-    ctx.fill();
-    ctx.fillStyle = "rgba(0,0,0,0.3)";
-    ctx.fillRect(-58, -128, 116, 12);
+    if (mouse.seen) {
+      // The gavel rides the pointer; a swing slams it down & back.
+      ctx.translate(mouse.x, mouse.y + rec * 10);
+      ctx.rotate(-0.45 - rec * 0.55);
+      ctx.fillStyle = "#6b4a2a";
+      ctx.fillRect(30, 8, 15, 86);
+      ctx.fillStyle = T.colors.accent;
+      roundRect(-50, -24, 100, 46, 9);
+      ctx.fill();
+      ctx.fillStyle = "rgba(0,0,0,0.3)";
+      ctx.fillRect(-50, 8, 100, 10);
+    } else {
+      var bobY = Math.sin(player.bob) * 5;
+      var recPx = rec * 16;
+      ctx.translate(W / 2, H + recPx * 0.4 + bobY + recPx);
+      ctx.rotate(-0.12 - rec * 0.25);
+      ctx.fillStyle = "#6b4a2a";
+      ctx.fillRect(-9, -120, 18, 120);
+      ctx.fillStyle = T.colors.accent;
+      roundRect(-58, -168, 116, 52, 10);
+      ctx.fill();
+      ctx.fillStyle = "rgba(0,0,0,0.3)";
+      ctx.fillRect(-58, -128, 116, 12);
+    }
     ctx.restore();
   }
 
@@ -328,7 +378,19 @@
     if (ev.code === "Space") fire();
   });
   window.addEventListener("keyup", function (ev) { keys[ev.code] = false; });
-  canvas.addEventListener("mousedown", function () { fire(); });
+  function canvasPoint(ev) {
+    var r = canvas.getBoundingClientRect();
+    return { x: (ev.clientX - r.left) * (W / r.width), y: (ev.clientY - r.top) * (H / r.height) };
+  }
+  canvas.addEventListener("mousemove", function (ev) {
+    var p = canvasPoint(ev);
+    mouse.x = p.x; mouse.y = p.y; mouse.seen = true;
+  });
+  canvas.addEventListener("mousedown", function (ev) {
+    var p = canvasPoint(ev);
+    mouse.x = p.x; mouse.y = p.y; mouse.seen = true;
+    fireAt(p.x, p.y);
+  });
   canvas.addEventListener("touchstart", function (ev) {
     ev.preventDefault();
     var r = canvas.getBoundingClientRect();
@@ -344,6 +406,6 @@
   $("overlay-title").textContent = T.title;
   $("overlay-text").textContent = T.tagline + " You are " + T.heroName + ". Your weapon: the " + T.weaponName + ".";
   $("overlay-btn").textContent = T.startLabel;
-  $("controls-note").textContent = "A / D or arrow keys steer · Space or Click swings the gavel · on touch screens, hold the left or right side to steer, tap the middle to swing";
+  $("controls-note").textContent = "A / D or arrow keys steer · move the mouse to aim the gavel & click the slop itself · Space swings at your lane · on touch screens, hold the left or right side to steer, tap the middle to swing";
   requestAnimationFrame(loop);
 })();
