@@ -273,18 +273,15 @@
     if (state.fireCooldown > 0) return;
     state.fireCooldown = 0.28;
     player.recoil = 1;
-    var best = null, bestDist = 1e9, sawOutOfReach = false;
+    var best = null, bestDist = 1e9;
     enemies.forEach(function (e) {
       var g = spriteGeom(e);
       if (!g) return;
       if (px < g.screenX - g.size / 2 || px > g.screenX + g.size / 2) return;
       if (py < g.y0 || py > g.y0 + g.size) return;
-      var rel = player.y - e.y;
-      if (rel > 4.5) { sawOutOfReach = true; return; }
-      if (rel < 0.25) return;
+      if (player.y - e.y < 0.25) return;
       if (g.dist < bestDist) { bestDist = g.dist; best = e; }
     });
-    if (!best && sawOutOfReach) state.quip = "Too far. Let it come to you.";
     strike(best);
   }
 
