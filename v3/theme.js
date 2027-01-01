@@ -18,7 +18,7 @@
     map.push(row);
   }
 
-  window.QB_THEME = {
+  window.QB_THEME_V3 = {
     title: "SLOP HUNT",
     heroName: "Asmongold",
     weaponName: "Gavel of Judgment",

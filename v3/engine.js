@@ -5,7 +5,7 @@
 (function () {
   "use strict";
 
-  var T = window.QB_THEME;
+  var T = window.QB_THEME_V3;
   var MAP = T.map, MW = MAP[0].length, MH = MAP.length;
   var RUN = T.run;
 

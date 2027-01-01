@@ -1,7 +1,7 @@
 // THEME PACK — everything brand-specific lives here.
 // The engine (engine.js) reads only QB_THEME. A re-skin for a new brand
 // replaces this file: hero, vehicle, enemies, friend, quips, colors.
-window.QB_THEME = {
+window.QB_THEME_V4 = {
   title: "GRAND THEFT SLOP",
   heroName: "Asmongold",
   vehicleName: "Judgment Coupe",

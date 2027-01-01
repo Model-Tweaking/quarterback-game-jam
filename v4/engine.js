@@ -5,7 +5,7 @@
 (function () {
   "use strict";
 
-  var T = window.QB_THEME;
+  var T = window.QB_THEME_V4;
   var RUN = T.run;
 
   var canvas = document.getElementById("game");
