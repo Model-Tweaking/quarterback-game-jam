@@ -1,0 +1,46 @@
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+  background: #0d0a06;
+  color: #f3e9d2;
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  padding: 18px 12px 40px;
+}
+#wrap { width: 960px; max-width: 100%; }
+.hidden { display: none !important; }
+
+#hud {
+  display: flex; gap: 20px; align-items: center; flex-wrap: wrap;
+  background: #1a1409; border: 1px solid #4a3a1c; border-radius: 10px;
+  padding: 10px 16px; margin-bottom: 10px; font-size: 0.95rem;
+}
+#hud b { color: #ffb35e; }
+#hud-stars { color: #ffd94d; letter-spacing: 0.15em; }
+.hud-item.health, .hud-item.door { display: flex; align-items: center; gap: 8px; }
+.h.bar { width: 120px; height: 12px; background: #3a2c14; border-radius: 6px; overflow: hidden; }
+#hud-health { height: 100%; width: 100%; background: #7fae4c; transition: width 0.2s ease; }
+#hud-door { height: 100%; width: 0%; background: #a97b1f; transition: width 0.2s linear; }
+#hud-quip { width: 100%; font-style: italic; color: #d8c9a3; min-height: 1.2em; }
+
+#stage { position: relative; }
+canvas {
+  width: 100%; height: auto; display: block;
+  background: #14100a; border: 1px solid #4a3a1c; border-radius: 10px;
+  cursor: crosshair; touch-action: none;
+}
+#overlay {
+  position: absolute; inset: 0;
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  gap: 14px; text-align: center; padding: 24px;
+  background: rgba(10, 8, 4, 0.82); border-radius: 10px;
+}
+#overlay h1 { font-size: 2.4rem; letter-spacing: 0.08em; color: #ffb35e; }
+#overlay p { max-width: 52ch; line-height: 1.55; color: #e8dcc0; }
+#overlay button {
+  padding: 13px 30px; font-size: 1.05rem; font-weight: 700; cursor: pointer;
+  background: #ffb35e; color: #1a1409; border: none; border-radius: 9px;
+}
+#overlay button:hover { background: #ffa02e; }
+#controls-note { font-size: 0.85rem; color: #9b8c68; }

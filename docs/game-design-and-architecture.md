@@ -3,6 +3,14 @@ Asmongold AI Game Jam · working doc v0.1 · Dec 31, 2026 (pre-jam: ideas & plan
 
 ---
 
+## v0.3 — Jan 1, 2027: the lead flips to top-down (supersedes v0.2's lead; v0.2 stays as a mode)
+
+Chris, after four playtested passes: "What if the GTA option should have been our first choice?" Verdict: yes. **Grand Theft Slop** (v4/) is the lead build — a top-down, old-school-GTA-style street runner. You drive the Judgment Coupe down an endless city street, splat slop for points, honk to shove slop & hurry rats. Never — ever — run down a rat: each one earns a wanted star, three stars is a bust. Checkpoints close each block; the coupe's health is the second way to lose.
+
+Why it leads: top-down movement is self-evident (the raycaster's one playtest flaw — "not obvious it is moving" — cannot occur), splat chaos reads in seconds on a phone (the jam is a trailer vote). A car on a street is the easiest re-skin in the chassis catalogue. What carried over: theme/engine separation, auto-forward + steer skeleton, escalation, the rat rule (now with legal teeth), the quips, zero spend. What was replaced: the renderer & the verb — driving instead of gavelling. Slop Hunt (v3) stands as the second mode, headed for the same theme picker Chris asked for: the player chooses their world before they play.
+
+---
+
 ## v0.2 — Jan 1, 2027: the pivot (supersedes the concept below; the method sections still apply)
 
 Chris redirected the concept on Day 1 after playing the v0.1 card build:
