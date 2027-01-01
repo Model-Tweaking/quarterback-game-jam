@@ -119,7 +119,7 @@
     enemies = [];
     state.spawnIn = 7;
     state.bannerTimer = 2.0;
-    state.mode = "banner";
+    state.mode = "run";
     state.quip = pick(T.levelQuips);
   }
 
@@ -127,8 +127,8 @@
     player.score += 250;
     player.health = Math.min(100, player.health + RUN.doorHeal);
     state.level += 1;
-    state.quip = T.doorQuip;
     beginLevel();
+    state.quip = T.doorQuip;
   }
 
   function spawnRat() {
@@ -169,12 +169,8 @@
       if (f.life >= f.max) floaters.splice(fi, 1);
     }
 
-    if (state.mode === "banner") {
-      state.bannerTimer -= dt;
-      if (state.bannerTimer <= 0) state.mode = "run";
-      updateHud();
-      return;
-    }
+    // The corridor banner rides along — the run never freezes for it.
+    state.bannerTimer = Math.max(0, state.bannerTimer - dt);
 
     // Steering: left & right only.
     var steer = 0;
@@ -251,7 +247,7 @@
     if (Math.abs(diff) > FOV / 2 + 0.35) return null;
     var corrected = dist * Math.cos(diff);
     if (corrected < 0.25) return null;
-    var size = H / corrected * 0.82;
+    var size = H / corrected * 0.68;
     var screenX = (0.5 + diff / FOV) * W;
     var yBase = H / 2 + (H / corrected) / 2;
     return { screenX: screenX, y0: yBase - size, size: size, dist: dist, corrected: corrected };
@@ -369,7 +365,7 @@
     drawWeapon();
     drawEffects();
     ctx.restore();
-    if (state.mode === "banner") {
+    if (state.mode === "run" && state.bannerTimer > 0) {
       ctx.fillStyle = "rgba(10,8,4,0.45)";
       ctx.fillRect(0, H * 0.36, W, 92);
       ctx.fillStyle = T.colors.accent;
