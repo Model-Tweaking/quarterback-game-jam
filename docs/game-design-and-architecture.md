@@ -3,6 +3,12 @@ Asmongold AI Game Jam · working doc v0.1 · Dec 31, 2026 (pre-jam: ideas & plan
 
 ---
 
+## v0.5 — Jan 1, 2027: RAT ROOM TYCOON is the lead (Chris: "this is the good one")
+
+Chris's call, late morning Jan 1: **Rat Room Tycoon** leads — jam entry & product flagship both. An original parody streamer (long-haired "professional neckbeard") whose stream never ends; the bedroom is the environment & the first-person chair is the camera. Clips, trailers & pitches land on the monitor; the player picks the reaction (deadpan / hype / "this is garbage" / pause-and-rant); good calls grow the audience; the room decays (cans, plates, one suspicious rat); cleaning costs stream time, ignoring it costs more. Slop Hunt (v3) & Grand Theft Slop (v4) stand in the archive as playable experiments — Slop Hunt's Gatekeeper verdict DNA is this game's core loop from the other side of the desk. Standing rules carried in with the concept: no political commentary; made-up MMO names only; the parody streamer is the default skin everywhere (the jam skin is the jam's business). The wireframe at wireframes/rat-room-tycoon.html is the loop's skeleton; the run structure gets its own lock next.
+
+---
+
 ## v0.4 — Jan 1, 2027: first-person leads again; the run structure is LOCKED
 
 The chair's verdict on the top-down pass: "The first one was fun. The second one felt like Frogger, or a rudimentary game." Playtest verdicts outrank plans. **Slop Hunt (v3, first-person) is the lead again.** Grand Theft Slop (v4) stays in the repo as a documented experiment — archived, playable, not the entry's face. The two-camera picker shell was stood down mid-build; the picker idea survives as **themes for the first-person game** (content phase), not cameras.
