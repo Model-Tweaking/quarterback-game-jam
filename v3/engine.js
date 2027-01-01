@@ -98,12 +98,31 @@
     particles = [];
     floaters = [];
     keys = {};
-    state = { mode: "title", level: 1, fireCooldown: 0, bannerTimer: 0, spawnIn: 6, quip: "", touchSteer: 0, shake: 0, ratIn: 5 };
+    state = { mode: "title", level: 1, fireCooldown: 0, bannerTimer: 0, spawnIn: 6, quip: "", touchSteer: 0, shake: 0, ratIn: 5,
+      shots: 0, hits: 0, kills: 0, ratsSpared: 0, ratsHit: 0, cKills: 0, cRatHit: false, cHealthLost: 0 };
     zbuf = new Array(W);
   }
 
   function speed() { return RUN.baseSpeed + (state.level - 1) * RUN.speedPerLevel; }
-  function spawnGap() { return Math.max(1.6, RUN.spawnEveryTiles - (state.level - 1) * RUN.spawnTighten); }
+  function spawnGap() {
+    if (state.level === (T.runLength || 8) + 1) return 1.3;
+    return Math.max(1.6, RUN.spawnEveryTiles - (state.level - 1) * RUN.spawnTighten);
+  }
+
+  function rankFor(score) {
+    var ranks = T.ranks || [];
+    for (var i = 0; i < ranks.length; i++) if (score >= ranks[i].min) return ranks[i].name;
+    return "Unranked";
+  }
+
+  function runStatsText(cleared) {
+    var acc = state.shots > 0 ? Math.round((state.hits / state.shots) * 100) : 100;
+    return "Score " + player.score +
+      "\nCorridors cleared: " + cleared + " of " + ((T.runLength || 8) + 1) +
+      "\nSlop cleared: " + state.kills +
+      "\nRats spared: " + state.ratsSpared + " · Rats hit: " + state.ratsHit +
+      "\nGavel accuracy: " + acc + "%";
+  }
 
   function startGame() {
     reset();
@@ -121,14 +140,39 @@
     state.bannerTimer = 2.0;
     state.mode = "run";
     state.quip = pick(T.levelQuips);
+    state.cKills = 0;
+    state.cRatHit = false;
+    state.cHealthLost = 0;
   }
 
+  // The door moment: every corridor ends face to face with the Gatekeeper.
   function levelCleared() {
     player.score += 250;
-    player.health = Math.min(100, player.health + RUN.doorHeal);
+    var runLength = T.runLength || 8;
+    if (state.level === runLength + 1) { endRun(true); return; }
+    var tier = state.cRatHit || state.cHealthLost >= 25 ? "rough" : (state.cKills >= 6 ? "great" : "ok");
+    var lines = (T.verdicts && T.verdicts[tier]) || [T.doorQuip];
+    state.mode = "verdict";
+    $("overlay-title").textContent = "CORRIDOR " + state.level + " OF " + runLength + " — DOOR VERDICT";
+    $("overlay-text").textContent = "The Gatekeeper: \"" + pick(lines) + "\"\n+250 · Score: " + player.score;
+    $("overlay-btn").textContent = state.level === runLength ? "Enter " + (T.finalistName || "The Finalist Round") : "Next corridor";
+    $("overlay").classList.remove("hidden");
+  }
+
+  function nextCorridor() {
     state.level += 1;
+    player.health = Math.min(100, player.health + RUN.doorHeal);
     beginLevel();
-    state.quip = T.doorQuip;
+    $("overlay").classList.add("hidden");
+  }
+
+  function endRun(won) {
+    state.mode = "runover";
+    var cleared = won ? (T.runLength || 8) + 1 : state.level - 1;
+    $("overlay-title").textContent = won ? "RUN COMPLETE — " + rankFor(player.score).toUpperCase() : "THE SLOP PREVAILS";
+    $("overlay-text").textContent = (won ? "The Gatekeeper nods. The run stands." : T.gameOverQuip) + "\n" + runStatsText(cleared);
+    $("overlay-btn").textContent = "Run it again";
+    $("overlay").classList.remove("hidden");
   }
 
   function spawnRat() {
@@ -152,7 +196,7 @@
   }
 
   function update(dt) {
-    if (state.mode === "title" || state.mode === "over") return;
+    if (state.mode === "title" || state.mode === "over" || state.mode === "verdict" || state.mode === "runover") return;
     state.fireCooldown = Math.max(0, state.fireCooldown - dt);
     player.recoil = Math.max(0, player.recoil - dt * 6);
     state.shake = Math.max(0, state.shake - dt * 5);
@@ -201,6 +245,7 @@
         e.x += e.vx * dt;
         var crossed = (e.vx > 0 && e.x > MW - 1.05) || (e.vx < 0 && e.x < 1.05);
         if (crossed) {
+          state.ratsSpared += 1;
           player.score += 50;
           var rg = spriteGeom(e);
           if (rg) floaters.push({ x: rg.screenX, y: rg.y0, life: 0, max: 0.9, text: "+50" });
@@ -221,6 +266,7 @@
         e.passed = true;
         if (Math.abs(e.x - player.x) < 0.62) {
           player.health -= 12;
+          state.cHealthLost += 12;
           state.quip = T.breachQuip;
           enemies.splice(i, 1);
           if (player.health <= 0) { gameOver(); return; }
@@ -255,8 +301,11 @@
 
   function strike(best) {
     if (!best) return;
+    state.hits += 1;
     var g = spriteGeom(best);
     if (best.friend) {
+      state.cRatHit = true;
+      state.ratsHit += 1;
       player.score = Math.max(0, player.score - 150);
       state.quip = T.ratHitQuip;
       if (g) {
@@ -271,6 +320,8 @@
     best.hp -= 1;
     best.flash = 0.12;
     if (best.hp <= 0) {
+      state.kills += 1;
+      state.cKills += 1;
       player.score += best.type.score;
       state.quip = pick(T.hitQuips) + "  — " + best.type.name + " removed. +" + best.type.score;
       if (g) {
@@ -291,6 +342,7 @@
     if (state.mode !== "run") return;
     if (state.fireCooldown > 0) return;
     state.fireCooldown = 0.28;
+    state.shots += 1;
     player.recoil = 1;
     var best = null, bestRel = 1e9;
     enemies.forEach(function (e) {
@@ -307,6 +359,7 @@
     if (state.mode !== "run") return;
     if (state.fireCooldown > 0) return;
     state.fireCooldown = 0.28;
+    state.shots += 1;
     player.recoil = 1;
     var best = null, bestDist = 1e9;
     enemies.forEach(function (e) {
@@ -320,13 +373,7 @@
     strike(best);
   }
 
-  function gameOver() {
-    state.mode = "over";
-    $("overlay-title").textContent = "THE SLOP PREVAILS";
-    $("overlay-text").textContent = T.gameOverQuip + " Final score: " + player.score + " · Corridors judged: " + (state.level - 1);
-    $("overlay-btn").textContent = "Run it back";
-    $("overlay").classList.remove("hidden");
-  }
+  function gameOver() { endRun(false); }
 
   function render() {
     ctx.fillStyle = T.colors.ceiling;
@@ -371,7 +418,7 @@
       ctx.fillStyle = T.colors.accent;
       ctx.font = "700 34px 'Segoe UI', sans-serif";
       ctx.textAlign = "center";
-      ctx.fillText("CORRIDOR " + state.level, W / 2, H * 0.36 + 40);
+      ctx.fillText(state.level === (T.runLength || 8) + 1 ? (T.finalistName || "The Finalist Round").toUpperCase() : "CORRIDOR " + state.level + " OF " + (T.runLength || 8), W / 2, H * 0.36 + 40);
       ctx.fillStyle = T.colors.hudText;
       ctx.font = "italic 17px 'Segoe UI', sans-serif";
       ctx.fillText(state.quip, W / 2, H * 0.36 + 68);
@@ -522,7 +569,7 @@
 
   function updateHud() {
     $("hud-score").textContent = player.score;
-    $("hud-level").textContent = state.level;
+    $("hud-level").textContent = state.level === (T.runLength || 8) + 1 ? "FINAL" : state.level + " / " + (T.runLength || 8);
     $("hud-health").style.width = clamp(player.health, 0, 100) + "%";
     $("hud-quip").textContent = state.quip || "";
     var total = T.playerStart.y - T.doorY;
@@ -566,7 +613,10 @@
     else fire();
   }, { passive: false });
   canvas.addEventListener("touchend", function () { state.touchSteer = 0; });
-  $("overlay-btn").addEventListener("click", startGame);
+  $("overlay-btn").addEventListener("click", function () {
+    if (state.mode === "verdict") nextCorridor();
+    else startGame();
+  });
 
   reset();
   $("overlay-title").textContent = T.title;

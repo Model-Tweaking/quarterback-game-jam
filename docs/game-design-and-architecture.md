@@ -3,6 +3,22 @@ Asmongold AI Game Jam · working doc v0.1 · Dec 31, 2026 (pre-jam: ideas & plan
 
 ---
 
+## v0.4 — Jan 1, 2027: first-person leads again; the run structure is LOCKED
+
+The chair's verdict on the top-down pass: "The first one was fun. The second one felt like Frogger, or a rudimentary game." Playtest verdicts outrank plans. **Slop Hunt (v3, first-person) is the lead again.** Grand Theft Slop (v4) stays in the repo as a documented experiment — archived, playable, not the entry's face. The two-camera picker shell was stood down mid-build; the picker idea survives as **themes for the first-person game** (content phase), not cameras.
+
+**Run structure — LOCKED (Chris approved Jan 1, 2027):**
+- One run = one stream: **8 corridors**, each ending at the golden Gatekeeper door.
+- Every door is a **verdict moment**: the run pauses, the Gatekeeper delivers a line picked from the tier the corridor earned — great (clean & busy), ok (it passes), rough (a rat hit or heavy damage) — with the running score. +250 per door, +15 health.
+- After corridor 8: **The Finalist Round** — a ninth corridor, denser spawns, top speed. Clearing its door completes the run.
+- A completed run gets a **rank** from total score: Certified Banger / Solid Stream / Mid, Respectfully / Chat Is Disappointed (thresholds are a first cut; balance pass owns them).
+- Death ends the run wherever it happens; the summary shows corridors cleared, slop cleared, rats spared vs hit, gavel accuracy.
+- A clean run runs roughly 9–10 minutes; the 30-minute content bar is met through retries & the theme variants planned for content week.
+
+This lock unblocks the lane packets: Gem's re-brief (corridor content & verdict lines at scale) & Grok's balance pass both target this structure now.
+
+---
+
 ## v0.3 — Jan 1, 2027: the lead flips to top-down (supersedes v0.2's lead; v0.2 stays as a mode)
 
 Chris, after four playtested passes: "What if the GTA option should have been our first choice?" Verdict: yes. **Grand Theft Slop** (v4/) is the lead build — a top-down, old-school-GTA-style street runner. You drive the Judgment Coupe down an endless city street, splat slop for points, honk to shove slop & hurry rats. Never — ever — run down a rat: each one earns a wanted star, three stars is a bust. Checkpoints close each block; the coupe's health is the second way to lose.

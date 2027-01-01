@@ -62,6 +62,34 @@
     doorQuip: "Judged. The corridor resets. It always resets.",
     gameOverQuip: "The slop wins this round. Run it back — the corridor is not going to judge itself.",
 
+    // Run structure (locked Jan 1, 2027): runLength corridors, then one finalist round.
+    // Every door gives a verdict picked from the tier the corridor earned.
+    runLength: 8,
+    finalistName: "The Finalist Round",
+    verdicts: {
+      great: [
+        "Clean. Almost suspiciously clean.",
+        "That is how you do it. Every time.",
+        "Chat is actually impressed. Rare."
+      ],
+      ok: [
+        "It passes. Barely, but it passes.",
+        "Good enough. The door does not grade style points.",
+        "Acceptable. Move on before I look closer."
+      ],
+      rough: [
+        "You hit a rat. We all saw it.",
+        "Sloppy. The door opened out of pity.",
+        "That was rough. I am being generous."
+      ]
+    },
+    ranks: [
+      { min: 12000, name: "Certified Banger" },
+      { min: 8500, name: "Solid Stream" },
+      { min: 5000, name: "Mid, Respectfully" },
+      { min: 0, name: "Chat Is Disappointed" }
+    ],
+
     run: {
       baseSpeed: 2.7,        // tiles per second, level 1
       speedPerLevel: 0.35,
