@@ -22,7 +22,7 @@
     title: "SLOP HUNT",
     heroName: "Asmongold",
     weaponName: "Gavel of Judgment",
-    tagline: "The corridor runs itself. You steer. The slop is standing in your lane.",
+    tagline: "His bedroom. His stream. The slop is standing in your lane.",
     startLabel: "Start the run",
 
     colors: {
@@ -50,7 +50,7 @@
     ratSafeQuip: "Rat respected. +50",
 
     levelQuips: [
-      "Alright. Let us see what garbage the corridor brought in.",
+      "Alright. Let us see what garbage the bedroom brought in.",
       "More submissions. Wonderful. My favorite.",
       "Is that so? You made this in a weekend? It shows.",
       "Chat, look at this. Look at what I have to deal with.",
@@ -59,8 +59,8 @@
     hitQuips: ["Denied.", "Absolutely not.", "Garbage.", "Next.", "That is a no from me."],
     dodgeQuip: "Stepped around that one. Smart.",
     breachQuip: "One got through. Unacceptable.",
-    doorQuip: "Judged. The corridor resets. It always resets.",
-    gameOverQuip: "The slop wins this round. Run it back — the corridor is not going to judge itself.",
+    doorQuip: "Judged. The bedroom resets. It always resets.",
+    gameOverQuip: "The slop wins this round. Run it back — the bedroom is not going to judge itself.",
 
     // Run structure (locked Jan 1, 2027): runLength corridors, then one finalist round.
     // Every door gives a verdict picked from the tier the corridor earned.
@@ -91,7 +91,7 @@
     ],
 
     // The Rat Room layer (merged Jan 1, 2027, Chris's call): every corridor judges
-    // one bloated submission, & the stream chat watches it happen.
+    // one bloated submission. The stream chat watches it happen.
     pitches: [
       "Open World Tower Climber IX: Deluxe Battle Pass Edition",
       "Crypto Kartz Nitro: Wallet Required",
@@ -104,7 +104,7 @@
       "Grand Theft Slop"
     ],
     chat: {
-      start: [["clipper99", "HE IS LIVE"], ["lurker_prime", "day 412 of the corridor"], ["donofan", "snacks ready"]],
+      start: [["clipper99", "HE IS LIVE"], ["lurker_prime", "day 412 in the bedroom"], ["donofan", "snacks ready"]],
       kill: [["clipper99", "DENIED"], ["mod_mara", "correct"], ["lurker_prime", "he does not miss"], ["donofan", "CLIP IT"]],
       dodge: [["backseater", "stepped around it??"], ["clipper99", "movement diff"], ["mod_mara", "smart. boring, but smart"]],
       breach: [["xXraiderXx", "IT GOT THROUGH"], ["mod_mara", "unacceptable, his words"], ["lurker_prime", "the slop is winning"]],
@@ -114,7 +114,7 @@
       verdictOk: [["lurker_prime", "it passes. barely"], ["donofan", "mid corridor, honest work"]],
       verdictRough: [["backseater", "the door saw the rat thing"], ["mod_mara", "rough. generous door"]],
       win: [["clipper99", "CERTIFIED BANGER"], ["mod_mara", "the run stands"], ["donofan", "the rat is crying (proud)"]],
-      lose: [["backseater", "the slop prevails"], ["lurker_prime", "run it back"], ["mod_mara", "the corridor resets. it always resets"]]
+      lose: [["backseater", "the slop prevails"], ["lurker_prime", "run it back"], ["mod_mara", "the bedroom resets. it always resets"]]
     },
 
     run: {

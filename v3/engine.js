@@ -17,6 +17,7 @@
 
   var player, enemies, keys, state, zbuf;
   var particles = [], floaters = [];
+  var decor = [];
   var mouse = { x: W / 2, y: H * 0.78, seen: false };
   var audioCtx = null;
   var lastTime = 0;
@@ -119,11 +120,12 @@
   function reset() {
     player = { x: T.playerStart.x, y: T.playerStart.y, health: 100, score: 0, recoil: 0, bob: 0, traveled: 0 };
     enemies = [];
+    decor = [];
     particles = [];
     floaters = [];
     keys = {};
     state = { mode: "title", level: 1, fireCooldown: 0, bannerTimer: 0, spawnIn: 6, quip: "", touchSteer: 0, shake: 0, ratIn: 5,
-      shots: 0, hits: 0, kills: 0, ratsSpared: 0, ratsHit: 0, cKills: 0, cRatHit: false, cHealthLost: 0, mess: 0 };
+      shots: 0, hits: 0, kills: 0, ratsSpared: 0, ratsHit: 0, cKills: 0, cRatHit: false, cHealthLost: 0, mess: 0, decorIn: 3, decorCount: 0 };
     zbuf = new Array(W);
   }
 
@@ -142,7 +144,7 @@
   function runStatsText(cleared) {
     var acc = state.shots > 0 ? Math.round((state.hits / state.shots) * 100) : 100;
     return "Score " + player.score +
-      "\nCorridors cleared: " + cleared + " of " + ((T.runLength || 8) + 1) +
+      "\nCrossings cleared: " + cleared + " of " + ((T.runLength || 8) + 1) +
       "\nSlop cleared: " + state.kills +
       "\nRats spared: " + state.ratsSpared + " · Rats hit: " + state.ratsHit +
       "\nGavel accuracy: " + acc + "%";
@@ -164,6 +166,7 @@
     player.y = T.playerStart.y;
     player.traveled = 0;
     enemies = [];
+    decor = [];
     state.spawnIn = 7;
     state.bannerTimer = 2.0;
     state.mode = "run";
@@ -183,7 +186,7 @@
     var lines = (T.verdicts && T.verdicts[tier]) || [T.doorQuip];
     state.mode = "verdict";
     chatLine(tier === "great" ? "verdictGreat" : (tier === "ok" ? "verdictOk" : "verdictRough"));
-    $("overlay-title").textContent = "CORRIDOR " + state.level + " OF " + runLength + " — DOOR VERDICT";
+    $("overlay-title").textContent = "CROSSING " + state.level + " OF " + runLength + " — DOOR VERDICT";
     $("overlay-text").textContent = "Submission judged: \"" + pitchFor(state.level) + "\"\nThe Gatekeeper: \"" + pick(lines) + "\"\n+250 · Score: " + player.score;
     $("overlay-btn").textContent = state.level === runLength ? "Enter " + (T.finalistName || "The Finalist Round") : "Next corridor";
     $("overlay").classList.remove("hidden");
@@ -221,6 +224,18 @@
       hp: 1, type: T.friend, flash: 0, wob: Math.random() * 6.28,
       friend: true, vx: dirSign * (2.0 + Math.random() * 0.9), passed: false
     });
+  }
+
+  // The bedroom streams past: furniture against the walls, on both sides.
+  var DECOR_TYPES = ["bed", "desk", "chair", "fridge", "cans"];
+  function spawnDecor() {
+    var left = state.decorCount % 2 === 0;
+    decor.push({
+      x: left ? 1.02 : MW - 1.02,
+      y: player.y - (14 + Math.random() * 3),
+      type: DECOR_TYPES[state.decorCount % DECOR_TYPES.length]
+    });
+    state.decorCount += 1;
   }
 
   function spawnEnemy() {
@@ -271,6 +286,11 @@
     // Spawning by distance.
     state.spawnIn -= step;
     if (state.spawnIn <= 0) { spawnEnemy(); state.spawnIn = spawnGap() * (0.75 + Math.random() * 0.5); }
+    state.decorIn -= step;
+    if (state.decorIn <= 0) { spawnDecor(); state.decorIn = 6 + Math.random() * 3; }
+    for (var di = decor.length - 1; di >= 0; di--) {
+      if (player.y - decor[di].y < -1.6) decor.splice(di, 1);
+    }
     state.ratIn -= dt;
     if (state.ratIn <= 0) { spawnRat(); state.ratIn = 6 + Math.random() * 6; }
 
@@ -461,7 +481,7 @@
       ctx.fillStyle = T.colors.accent;
       ctx.font = "700 34px 'Segoe UI', sans-serif";
       ctx.textAlign = "center";
-      ctx.fillText(state.level === (T.runLength || 8) + 1 ? (T.finalistName || "The Finalist Round").toUpperCase() : "CORRIDOR " + state.level + " OF " + (T.runLength || 8), W / 2, H * 0.36 + 36);
+      ctx.fillText(state.level === (T.runLength || 8) + 1 ? (T.finalistName || "The Finalist Round").toUpperCase() : "THE BEDROOM — CROSSING " + state.level + " OF " + (T.runLength || 8), W / 2, H * 0.36 + 36);
       ctx.fillStyle = T.colors.hudText;
       ctx.font = "600 16px 'Segoe UI', sans-serif";
       ctx.fillText("Now judging: " + pitchFor(state.level), W / 2, H * 0.36 + 60);
@@ -477,6 +497,18 @@
   }
 
   function drawSprites() {
+    var sortedDecor = decor.slice().sort(function (a, b) {
+      var da = (a.x - player.x) * (a.x - player.x) + (a.y - player.y) * (a.y - player.y);
+      var db = (b.x - player.x) * (b.x - player.x) + (b.y - player.y) * (b.y - player.y);
+      return db - da;
+    });
+    sortedDecor.forEach(function (d) {
+      var g = spriteGeom(d);
+      if (!g) return;
+      var centerCol = clamp(Math.floor(g.screenX), 0, W - 1);
+      if (zbuf[centerCol] < g.corrected - 0.3 && g.dist > 1.2) return;
+      drawDecor(d, g);
+    });
     var sorted = enemies.slice().sort(function (a, b) {
       var da = (a.x - player.x) * (a.x - player.x) + (a.y - player.y) * (a.y - player.y);
       var db = (b.x - player.x) * (b.x - player.x) + (b.y - player.y) * (b.y - player.y);
@@ -516,6 +548,56 @@
         ctx.fillText(e.type.name.toUpperCase(), screenX, y0 - size * 0.06 + wob);
       }
     });
+  }
+
+  // Bedroom furniture, drawn flat like everything else in the room.
+  function drawDecor(d, g) {
+    var size = g.size;
+    var groundY = g.y0 + size;
+    var w = size * 1.45, h = size * 0.62;
+    var x0 = g.screenX - w / 2, topY = groundY - h;
+    if (d.type === "bed") {
+      ctx.fillStyle = "#cfc4a8";
+      ctx.fillRect(x0, groundY - h * 0.42, w, h * 0.42);
+      ctx.fillStyle = "#7a2e2e";
+      ctx.fillRect(x0 + w * 0.3, groundY - h * 0.42, w * 0.7, h * 0.3);
+      ctx.fillStyle = "#f3e9d2";
+      ctx.fillRect(x0 + w * 0.04, groundY - h * 0.52, w * 0.2, h * 0.16);
+      ctx.fillStyle = "#4a3a1c";
+      ctx.fillRect(x0, groundY - h * 0.06, w, h * 0.06);
+    } else if (d.type === "desk") {
+      ctx.fillStyle = "#5a4632";
+      ctx.fillRect(x0, groundY - h * 0.5, w, h * 0.09);
+      ctx.fillRect(x0 + w * 0.05, groundY - h * 0.5, w * 0.06, h * 0.5);
+      ctx.fillRect(x0 + w * 0.89, groundY - h * 0.5, w * 0.06, h * 0.5);
+      ctx.fillStyle = "#14100a";
+      ctx.fillRect(g.screenX - w * 0.21, topY, w * 0.42, h * 0.52);
+      ctx.fillStyle = "#bfe6ff";
+      ctx.fillRect(g.screenX - w * 0.18, topY + h * 0.05, w * 0.36, h * 0.42);
+    } else if (d.type === "chair") {
+      ctx.fillStyle = "#4c7fae";
+      ctx.fillRect(x0 + w * 0.22, groundY - h * 0.38, w * 0.56, h * 0.38);
+      ctx.fillRect(x0 + w * 0.22, topY + h * 0.1, w * 0.56, h * 0.3);
+      ctx.fillStyle = "#b06fc0";
+      ctx.beginPath(); ctx.arc(g.screenX - w * 0.08, groundY - h * 0.42, w * 0.13, 0, 6.29); ctx.fill();
+      ctx.fillStyle = "#7fae4c";
+      ctx.beginPath(); ctx.arc(g.screenX + w * 0.1, groundY - h * 0.46, w * 0.11, 0, 6.29); ctx.fill();
+    } else if (d.type === "fridge") {
+      ctx.fillStyle = "#d8d8d8";
+      ctx.fillRect(x0 + w * 0.18, topY - h * 0.25, w * 0.64, h * 1.25);
+      ctx.fillStyle = "rgba(0,0,0,0.25)";
+      ctx.fillRect(x0 + w * 0.18, topY + h * 0.18, w * 0.64, h * 0.04);
+      ctx.fillRect(x0 + w * 0.72, topY + h * 0.28, w * 0.04, h * 0.3);
+    } else {
+      // cans: a small skyline of bad decisions
+      ctx.fillStyle = "#8a8f96";
+      [-0.26, -0.09, 0.08, 0.25].forEach(function (o, i) {
+        var cw = w * 0.13, ch = h * (0.3 + (i % 3) * 0.09);
+        ctx.fillRect(g.screenX + o * w - cw / 2, groundY - ch, cw, ch);
+      });
+      ctx.fillStyle = "#ffb35e";
+      ctx.fillRect(g.screenX + w * 0.3, groundY - h * 0.07, w * 0.16, h * 0.07);
+    }
   }
 
   // Rats are drawn low & long, with a tail — friends read differently from slop at a glance.

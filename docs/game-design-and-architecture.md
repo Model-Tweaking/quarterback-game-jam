@@ -3,9 +3,15 @@ Asmongold AI Game Jam · working doc v0.1 · Dec 31, 2026 (pre-jam: ideas & plan
 
 ---
 
+## v0.8 — Jan 1, 2027: this is his bedroom
+
+Chris, over a gameplay screenshot: "This is his bedroom." Ruled & dressed the same morning: the run no longer crosses an abstract corridor — it crosses **his bedroom**, endlessly, because the stream never ends. Corridors are now **crossings** (banner, HUD, verdicts & stats all renamed); the walls stream past furniture — a bed, the desk with its glowing monitor, the laundry chair with its clothes pile, the fridge, a skyline of cans — set dressing in the sprite layer, no mechanics attached. The golden door is his bedroom door; the Gatekeeper still waits behind it. The room-mess meter from the fusion pass now reads as what it always was: the state of this room.
+
+---
+
 ## v0.7 — Jan 1, 2027: the fusion — Slop Hunt carries the Rat Room layer
 
-Chris, replying to the Slop Hunt build: "We want this one with all those comments I sent." Ruled & built the same morning: **the jam entry is Slop Hunt with the Rat Room creative layered in.** What crossed over: every corridor now judges one named bloated submission (the pitch slate runs on the banner & the verdict card); **stream chat** runs under the game & reacts as a character to kills, dodges, breaches, rat saves, rat hits & verdicts; the **room mess** climbs in the HUD as the run degrades the bedroom; every run ends on a **clip card** built from the run's own stats. Rat Room Tycoon (ratroom/) stands as its own built title — the product line now holds both shapes of the same judgment fantasy, & the archive holds the rest. Nothing about Slop Hunt's locked run structure (v0.4) changed; this is a layer, not a rebuild.
+Chris, replying to the Slop Hunt build: "We want this one with all those comments I sent." Ruled & built the same morning: **the jam entry is Slop Hunt with the Rat Room creative layered in.** What crossed over: every corridor now judges one named bloated submission (the pitch slate runs on the banner & the verdict card); **stream chat** runs under the game & reacts as a character to kills, dodges, breaches, rat saves, rat hits & verdicts; the **room mess** climbs in the HUD as the run degrades the bedroom; every run ends on a **clip card** built from the run's own stats. Rat Room Tycoon (ratroom/) stands as its own built title — the product line now holds both shapes of the same judgment fantasy. The archive holds the rest. Nothing about Slop Hunt's locked run structure (v0.4) changed; this is a layer, not a rebuild.
 
 ---
 
