@@ -61,8 +61,8 @@ When: inside the window. Character concepts & tone notes are pre-jam ideas (allo
 - **Gem** — dev lane & the primary code-writing volume (Chris, Dec 31: Gem has plenty of time for real code writing). He works from Muse's precise assignment packets (spec, file list & acceptance checks spelled out, since he needs specific instructions). Muse reviews his code line by line before anything pushes. Scope-checked like everyone else — the guardrails above are his too.
 - **ChatGPT (free)** — QA lane only. Quick drafts & gut-checks. No paid plan (Chris, Dec 31: "I don't want to pay for that one").
 
-## Open detail (Chris flagged Dec 31 — resolve during architecture, not a blocker)
-- **How does free ChatGPT integrate into the game itself?** Options to weigh at design time: (a) process-only — QA lane, never in the product; (b) in-fiction — one of the agent characters is "the free one" whose pitches are enthusiastic, slightly out of date & rate-limited mid-sentence, which is both a joke & honest disclosure. Recommendation: (b) as a character + (a) in the process. Decide before Level 1 content is written.
+## Resolved detail (Chris flagged Dec 31, decided Dec 31)
+- **How free ChatGPT integrates: both lanes.** In the process it stays QA-only. In the fiction it is a character — **the Free One**: enthusiastic, slightly out of date, prone to getting rate-limited mid-pitch. A joke & the AI disclosure in one move. Chris approved Dec 31, 2026.
 
 ## Schedule (build window Jan 1–28, 2027 CT)
 - **Jan 1–3** — core loop playable end-to-end with placeholder content (Levels 1–2).
