@@ -69,25 +69,6 @@
   function clamp(v, lo, hi) { return Math.max(lo, Math.min(hi, v)); }
   function pick(arr) { return arr[Math.floor(Math.random() * arr.length)]; }
 
-  // Stream chat: a character, not a decoration. It reacts to what the run does.
-  function chatLine(kind) {
-    var pool = (T.chat && T.chat[kind]) || [];
-    if (!pool.length) return;
-    var c = pick(pool);
-    var box = $("chat");
-    if (!box) return;
-    var d = document.createElement("div");
-    var u = document.createElement("span");
-    u.className = "u";
-    u.textContent = c[0] + ":";
-    d.appendChild(u);
-    d.appendChild(document.createTextNode(" " + c[1]));
-    if (kind === "breach" || kind === "ratHit" || kind === "lose") d.classList.add("bad");
-    if (kind === "kill" || kind === "ratSafe" || kind === "win" || kind === "verdictGreat") d.classList.add("good");
-    box.appendChild(d);
-    while (box.children.length > 6) box.removeChild(box.firstChild);
-  }
-  function maybeChat(kind, p) { if (Math.random() < p) chatLine(kind); }
   function pitchFor(level) {
     var p = T.pitches || [];
     return p[Math.min(level - 1, p.length - 1)] || "";
@@ -155,10 +136,6 @@
     beginLevel();
     $("overlay").classList.add("hidden");
     $("hud").classList.remove("hidden");
-    var box = $("chat");
-    if (box) box.innerHTML = "";
-    chatLine("start");
-    chatLine("start");
   }
 
   function beginLevel() {
@@ -185,7 +162,6 @@
     var tier = state.cRatHit || state.cHealthLost >= 25 ? "rough" : (state.cKills >= 6 ? "great" : "ok");
     var lines = (T.verdicts && T.verdicts[tier]) || [T.doorQuip];
     state.mode = "verdict";
-    chatLine(tier === "great" ? "verdictGreat" : (tier === "ok" ? "verdictOk" : "verdictRough"));
     $("overlay-title").textContent = "CROSSING " + state.level + " OF " + runLength + " — DOOR VERDICT";
     $("overlay-text").textContent = "Submission judged: \"" + pitchFor(state.level) + "\"\nThe Gatekeeper: \"" + pick(lines) + "\"\n+250 · Score: " + player.score;
     $("overlay-btn").textContent = state.level === runLength ? "Enter " + (T.finalistName || "The Finalist Round") : "Next corridor";
@@ -201,7 +177,6 @@
 
   function endRun(won) {
     state.mode = "runover";
-    chatLine(won ? "win" : "lose");
     var cleared = won ? (T.runLength || 8) + 1 : state.level - 1;
     var closer = state.ratsHit === 0 && won ? "A clean stream. The rat is proud." :
       (state.ratsHit >= 2 ? "The rat has notes. The rat always has notes." :
@@ -303,7 +278,6 @@
         var crossed = (e.vx > 0 && e.x > MW - 1.05) || (e.vx < 0 && e.x < 1.05);
         if (crossed) {
           state.ratsSpared += 1;
-          chatLine("ratSafe");
           player.score += 50;
           var rg = spriteGeom(e);
           if (rg) floaters.push({ x: rg.screenX, y: rg.y0, life: 0, max: 0.9, text: "+50" });
@@ -326,7 +300,6 @@
           player.health -= 12;
           state.cHealthLost += 12;
           state.mess = Math.min(100, state.mess + 4);
-          chatLine("breach");
           state.quip = T.breachQuip;
           enemies.splice(i, 1);
           if (player.health <= 0) { gameOver(); return; }
@@ -336,7 +309,6 @@
       if (rel < -1.2) {
         player.score += 25;
         state.quip = T.dodgeQuip + " +25";
-        maybeChat("dodge", 0.3);
         enemies.splice(i, 1);
       }
     }
@@ -367,7 +339,6 @@
     if (best.friend) {
       state.cRatHit = true;
       state.ratsHit += 1;
-      chatLine("ratHit");
       player.score = Math.max(0, player.score - 150);
       state.quip = T.ratHitQuip;
       if (g) {
@@ -384,7 +355,6 @@
     if (best.hp <= 0) {
       state.kills += 1;
       state.cKills += 1;
-      maybeChat("kill", 0.4);
       player.score += best.type.score;
       state.quip = pick(T.hitQuips) + "  — " + best.type.name + " removed. +" + best.type.score;
       if (g) {

@@ -43,9 +43,3 @@ canvas {
 }
 #overlay button:hover { background: #ffa02e; }
 #controls-note { font-size: 0.85rem; color: #9b8c68; }
-#chatbox { margin-top: 10px; background: #171208; border: 1px solid #4a3a1c; border-radius: 10px; padding: 10px 14px; }
-#chatbox .chat-label { font-size: 0.75rem; letter-spacing: 0.12em; color: #9b8c68; margin-bottom: 6px; }
-#chat { height: 104px; overflow: hidden; display: flex; flex-direction: column; justify-content: flex-end; gap: 4px; font-size: 0.85rem; }
-#chat div { line-height: 1.3; }
-#chat .u { color: #ffb35e; font-weight: 600; }
-#chat .bad { color: #e0a3a3; } #chat .good { color: #a3d18a; }
