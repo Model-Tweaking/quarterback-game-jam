@@ -43,6 +43,12 @@
       { id: "grift", name: "Crypto Grift", color: "#4c7fae", hp: 3, drift: 0.18, score: 300, radius: 0.38 }
     ],
 
+    // The hero loves rats. Rats cross the corridor & are never targets:
+    // gavel one & it costs you. Let one cross & it pays a little respect.
+    friend: { id: "rat", name: "Rat", color: "#8a7a63", hp: 1, score: 0, radius: 0.2 },
+    ratHitQuip: "NOT THE RATS. Never the rats. —150",
+    ratSafeQuip: "Rat respected. +50",
+
     levelQuips: [
       "Alright. Let us see what garbage the corridor brought in.",
       "More submissions. Wonderful. My favorite.",

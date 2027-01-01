@@ -98,7 +98,7 @@
     particles = [];
     floaters = [];
     keys = {};
-    state = { mode: "title", level: 1, fireCooldown: 0, bannerTimer: 0, spawnIn: 6, quip: "", touchSteer: 0, shake: 0 };
+    state = { mode: "title", level: 1, fireCooldown: 0, bannerTimer: 0, spawnIn: 6, quip: "", touchSteer: 0, shake: 0, ratIn: 5 };
     zbuf = new Array(W);
   }
 
@@ -129,6 +129,17 @@
     state.level += 1;
     state.quip = T.doorQuip;
     beginLevel();
+  }
+
+  function spawnRat() {
+    var fromLeft = Math.random() < 0.5;
+    var dirSign = fromLeft ? 1 : -1;
+    enemies.push({
+      x: fromLeft ? 1.15 : MW - 1.15,
+      y: player.y - (5 + Math.random() * 8),
+      hp: 1, type: T.friend, flash: 0, wob: Math.random() * 6.28,
+      friend: true, vx: dirSign * (2.0 + Math.random() * 0.9), passed: false
+    });
   }
 
   function spawnEnemy() {
@@ -183,11 +194,27 @@
     // Spawning by distance.
     state.spawnIn -= step;
     if (state.spawnIn <= 0) { spawnEnemy(); state.spawnIn = spawnGap() * (0.75 + Math.random() * 0.5); }
+    state.ratIn -= dt;
+    if (state.ratIn <= 0) { spawnRat(); state.ratIn = 6 + Math.random() * 6; }
 
     // Enemies: drift toward the player's lane, then meet their judgment.
     for (var i = enemies.length - 1; i >= 0; i--) {
       var e = enemies[i];
       e.flash = Math.max(0, e.flash - dt);
+      if (e.friend) {
+        e.x += e.vx * dt;
+        var crossed = (e.vx > 0 && e.x > MW - 1.05) || (e.vx < 0 && e.x < 1.05);
+        if (crossed) {
+          player.score += 50;
+          var rg = spriteGeom(e);
+          if (rg) floaters.push({ x: rg.screenX, y: rg.y0, life: 0, max: 0.9, text: "+50" });
+          state.quip = T.ratSafeQuip;
+          enemies.splice(i, 1);
+        } else if (player.y - e.y < -2) {
+          enemies.splice(i, 1);
+        }
+        continue;
+      }
       if (e.type.drift > 0) {
         var dxp = player.x - e.x;
         var mv = clamp(dxp, -e.type.drift * dt, e.type.drift * dt);
@@ -233,6 +260,18 @@
   function strike(best) {
     if (!best) return;
     var g = spriteGeom(best);
+    if (best.friend) {
+      player.score = Math.max(0, player.score - 150);
+      state.quip = T.ratHitQuip;
+      if (g) {
+        burst(g, best.type.color, 10, 170);
+        floaters.push({ x: g.screenX, y: g.y0, life: 0, max: 0.9, text: "-150" });
+      }
+      state.shake = 1;
+      sfx("hit");
+      enemies.splice(enemies.indexOf(best), 1);
+      return;
+    }
     best.hp -= 1;
     best.flash = 0.12;
     if (best.hp <= 0) {
@@ -365,6 +404,10 @@
       var centerCol = clamp(Math.floor(screenX), 0, W - 1);
       if (zbuf[centerCol] < corrected - 0.3 && dist > 1.2) return;
       var wob = Math.sin(performance.now() / 280 + e.wob) * size * 0.02;
+      if (e.friend) {
+        drawRat(e, g, wob);
+        return;
+      }
       ctx.fillStyle = e.flash > 0 ? "#ffffff" : e.type.color;
       roundRect(x0, y0 + wob, size, size, size * 0.18);
       ctx.fill();
@@ -387,6 +430,41 @@
     });
   }
 
+  // Rats are drawn low & long, with a tail — friends read differently from slop at a glance.
+  function drawRat(e, g, wob) {
+    var size = g.size;
+    var cx = g.screenX, groundY = g.y0 + size;
+    var bodyW = size * 0.62, bodyH = size * 0.24;
+    var by = groundY - bodyH + wob;
+    var facing = e.vx > 0 ? 1 : -1;
+    ctx.strokeStyle = e.flash > 0 ? "#ffffff" : "#6e5f4c";
+    ctx.lineWidth = Math.max(2, size * 0.035);
+    ctx.beginPath();
+    ctx.moveTo(cx - facing * bodyW * 0.5, by + bodyH * 0.45);
+    ctx.quadraticCurveTo(cx - facing * bodyW * 0.95, by + bodyH * 0.1, cx - facing * bodyW * 1.15, by + bodyH * 0.55);
+    ctx.stroke();
+    ctx.fillStyle = e.flash > 0 ? "#ffffff" : e.type.color;
+    ctx.beginPath();
+    ctx.ellipse(cx, by + bodyH / 2, bodyW / 2, bodyH / 2, 0, 0, 6.29);
+    ctx.fill();
+    ctx.beginPath();
+    ctx.arc(cx + facing * bodyW * 0.52, by + bodyH * 0.42, bodyH * 0.42, 0, 6.29);
+    ctx.fill();
+    ctx.beginPath();
+    ctx.arc(cx + facing * bodyW * 0.34, by + bodyH * 0.02, bodyH * 0.2, 0, 6.29);
+    ctx.fill();
+    ctx.fillStyle = "#14100a";
+    ctx.beginPath();
+    ctx.arc(cx + facing * bodyW * 0.62, by + bodyH * 0.36, Math.max(1.4, bodyH * 0.07), 0, 6.29);
+    ctx.fill();
+    if (g.dist < 7) {
+      ctx.fillStyle = T.colors.hudText;
+      ctx.font = "600 " + Math.max(11, size * 0.11) + "px 'Segoe UI', sans-serif";
+      ctx.textAlign = "center";
+      ctx.fillText("RAT — FRIEND", cx, by - size * 0.08);
+    }
+  }
+
   function roundRect(x, y, w, h, r) {
     ctx.beginPath();
     ctx.moveTo(x + r, y);
@@ -402,27 +480,27 @@
     ctx.save();
     if (mouse.seen) {
       // The gavel rides the pointer; a swing slams it down & back.
-      ctx.translate(mouse.x, mouse.y + rec * 10);
+      ctx.translate(mouse.x, mouse.y + rec * 6);
       ctx.rotate(-0.45 - rec * 0.55);
       ctx.fillStyle = "#6b4a2a";
-      ctx.fillRect(30, 8, 15, 86);
+      ctx.fillRect(17, 5, 9, 50);
       ctx.fillStyle = T.colors.accent;
-      roundRect(-50, -24, 100, 46, 9);
+      roundRect(-29, -14, 58, 27, 6);
       ctx.fill();
       ctx.fillStyle = "rgba(0,0,0,0.3)";
-      ctx.fillRect(-50, 8, 100, 10);
+      ctx.fillRect(-29, 5, 58, 6);
     } else {
       var bobY = Math.sin(player.bob) * 5;
       var recPx = rec * 16;
       ctx.translate(W / 2, H + recPx * 0.4 + bobY + recPx);
       ctx.rotate(-0.12 - rec * 0.25);
       ctx.fillStyle = "#6b4a2a";
-      ctx.fillRect(-9, -120, 18, 120);
+      ctx.fillRect(-6, -84, 12, 84);
       ctx.fillStyle = T.colors.accent;
-      roundRect(-58, -168, 116, 52, 10);
+      roundRect(-40, -118, 80, 36, 8);
       ctx.fill();
       ctx.fillStyle = "rgba(0,0,0,0.3)";
-      ctx.fillRect(-58, -128, 116, 12);
+      ctx.fillRect(-40, -90, 80, 8);
     }
     ctx.restore();
   }
