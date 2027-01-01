@@ -1,0 +1,49 @@
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: "Segoe UI", system-ui, -apple-system, sans-serif; background: #0d0a06; color: #f3e9d2; display: flex; justify-content: center; padding: 16px 10px 34px; min-height: 100vh; }
+#wrap { width: 960px; max-width: 100%; }
+.hidden { display: none !important; }
+header { display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; }
+header h1 { font-size: 1.5rem; letter-spacing: 0.06em; color: #ffb35e; }
+header .clock { color: #9b8c68; font-size: 0.9rem; }
+#meters { display: flex; gap: 14px; flex-wrap: wrap; align-items: center; background: #1a1409; border: 1px solid #4a3a1c; border-radius: 10px; padding: 10px 14px; margin-bottom: 10px; font-size: 0.9rem; }
+.meter { display: flex; align-items: center; gap: 7px; }
+.meter b { color: #ffb35e; }
+.meter .goal { color: #9b8c68; font-size: 0.8rem; }
+.bar { width: 110px; height: 11px; background: #3a2c14; border-radius: 6px; overflow: hidden; }
+.bar > div { height: 100%; width: 0%; transition: width 0.3s ease; }
+#m-aud { background: #7fae4c; } #m-pause { background: #b06fc0; } #m-mess { background: #ae4c4c; }
+#room { display: grid; grid-template-columns: 150px 1fr 210px; gap: 10px; }
+.panel { background: #171208; border: 1px solid #4a3a1c; border-radius: 10px; padding: 12px; }
+.panel h3 { font-size: 0.78rem; letter-spacing: 0.12em; color: #9b8c68; margin-bottom: 8px; }
+#props .prop { font-size: 0.88rem; padding: 5px 0; border-bottom: 1px dashed #33270f; }
+#props .prop:last-of-type { border-bottom: none; }
+#rat { margin-top: 10px; font-size: 0.88rem; color: #d8c9a3; }
+#stage-panel { position: relative; }
+#monitor { background: #0a0805; border: 3px solid #33270f; border-radius: 8px; padding: 16px; min-height: 218px; display: flex; flex-direction: column; gap: 8px; }
+#clip-kind { font-size: 0.75rem; letter-spacing: 0.14em; color: #9b8c68; }
+#clip-title { font-size: 1.35rem; font-weight: 700; line-height: 1.25; }
+#clip-flags { list-style: none; }
+#clip-flags li { font-size: 0.92rem; color: #e0a3a3; padding: 2px 0; }
+#clip-flags li.good { color: #a3d18a; }
+#clip-note { font-size: 0.9rem; font-style: italic; color: #d8c9a3; }
+#desk { text-align: center; color: #6b5a38; font-size: 0.8rem; padding-top: 6px; letter-spacing: 0.2em; }
+#overlay { position: absolute; inset: 0; background: rgba(10, 8, 4, 0.94); border-radius: 10px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; text-align: center; padding: 24px; z-index: 3; }
+#overlay h2 { font-size: 1.7rem; letter-spacing: 0.05em; color: #ffb35e; }
+#overlay p { max-width: 52ch; line-height: 1.6; color: #e8dcc0; white-space: pre-line; }
+#overlay button, #btn-again { padding: 13px 30px; font-size: 1.02rem; font-weight: 700; cursor: pointer; background: #ffb35e; color: #1a1409; border: none; border-radius: 9px; }
+#overlay button:hover, #btn-again:hover { background: #ffa02e; }
+#chat { height: 262px; overflow: hidden; display: flex; flex-direction: column; justify-content: flex-end; gap: 5px; font-size: 0.83rem; }
+#chat div { line-height: 1.3; }
+#chat .u { color: #ffb35e; font-weight: 600; }
+#chat .bad { color: #e0a3a3; } #chat .good { color: #a3d18a; }
+#reactions { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 12px; }
+#reactions button, #side-actions button { flex: 1; min-width: 140px; padding: 13px 10px; font-size: 0.98rem; font-weight: 700; cursor: pointer; background: #241a0c; color: #f3e9d2; border: 1px solid #7a5c22; border-radius: 9px; }
+#reactions button:hover, #side-actions button:hover { background: #33250f; }
+#reactions button:disabled, #side-actions button:disabled { opacity: 0.45; cursor: default; }
+#reactions button.rant { background: #4a2c14; border-color: #ffb35e; color: #ffb35e; }
+#side-actions { display: flex; gap: 10px; margin-top: 10px; }
+#side-actions button { font-weight: 600; }
+#clipcard { margin-top: 14px; background: #1a1409; border: 2px solid #ffb35e; border-radius: 12px; padding: 20px; text-align: center; }
+#clipcard h2 { color: #ffb35e; letter-spacing: 0.05em; margin-bottom: 8px; }
+#clipcard p { line-height: 1.6; color: #e8dcc0; white-space: pre-line; margin-bottom: 12px; }
+@media (max-width: 720px) { #room { grid-template-columns: 1fr; } #chat { height: 150px; } }

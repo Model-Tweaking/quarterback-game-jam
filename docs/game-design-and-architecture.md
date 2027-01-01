@@ -3,6 +3,18 @@ Asmongold AI Game Jam · working doc v0.1 · Dec 31, 2026 (pre-jam: ideas & plan
 
 ---
 
+## v0.6 — Jan 1, 2027: the Tycoon's run structure is LOCKED & built
+
+Rat Room Tycoon now exists as a full game at `ratroom/` (theme.js / engine.js split, same chassis discipline). **Run structure — LOCKED (Chris approved Jan 1, 2027):**
+- One stream = one run: **12 clips**. Three streams = **one week**. Audience, mess, cans & plates carry between streams; only the pause meter resets (a fresh chat forgives, briefly).
+- The goal: end the week at **2,500 audience** (start 412). Stream multipliers raise the stakes (×1 / ×1.3 / ×1.6) while chat patience thins (rant caps 100 / 85 / 70).
+- Reactions: deadpan (safe, small), hype (big on bangers, brutal on slop), "this is garbage" (big on slop, brutal on bangers), pause-and-rant (biggest gains, fills the pause meter; overflow = backlash). Cleaning costs a clip slot & some audience, resets the mess.
+- **Two ways to lose:** the audience walks (≤60), or the room wins (mess hits 100% — condemned, the rat testified). **One soft landing:** finish the week under goal. **One win:** clear the goal.
+- Every stream ends with an intermission report (best & worst calls named); every week ends with the **clip card** — the shareable score card.
+- The deck: 30 clips at v1 (12 slop / 9 bangers / 9 mid), drawn without replacement per week. Content at scale is the lanes' job next: Gem writes clips, Grok tunes the matrix & the goal.
+
+---
+
 ## v0.5 — Jan 1, 2027: RAT ROOM TYCOON is the lead (Chris: "this is the good one")
 
 Chris's call, late morning Jan 1: **Rat Room Tycoon** leads — jam entry & product flagship both. An original parody streamer (long-haired "professional neckbeard") whose stream never ends; the bedroom is the environment & the first-person chair is the camera. Clips, trailers & pitches land on the monitor; the player picks the reaction (deadpan / hype / "this is garbage" / pause-and-rant); good calls grow the audience; the room decays (cans, plates, one suspicious rat); cleaning costs stream time, ignoring it costs more. Slop Hunt (v3) & Grand Theft Slop (v4) stand in the archive as playable experiments — Slop Hunt's Gatekeeper verdict DNA is this game's core loop from the other side of the desk. Standing rules carried in with the concept: no political commentary; made-up MMO names only; the parody streamer is the default skin everywhere (the jam skin is the jam's business). The wireframe at wireframes/rat-room-tycoon.html is the loop's skeleton; the run structure gets its own lock next.

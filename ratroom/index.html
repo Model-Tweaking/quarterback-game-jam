@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Rat Room Tycoon</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div id="wrap">
+  <header>
+    <h1 id="game-title">RAT ROOM TYCOON</h1>
+    <div class="clock"><span id="stream-label">Stream 1 of 3</span> · Clip <span id="clip-label">1 / 12</span> · Hour <span id="hour">1</span> of the stream that never ends</div>
+  </header>
+
+  <div id="meters">
+    <div class="meter">Audience <b id="aud-num">412</b> <span class="goal" id="goal-label">goal 2,500</span><div class="bar"><div id="m-aud"></div></div></div>
+    <div class="meter">Pause meter <div class="bar"><div id="m-pause"></div></div></div>
+    <div class="meter">Room mess <div class="bar"><div id="m-mess"></div></div></div>
+    <div class="meter">Best call <b id="best-call">—</b></div>
+  </div>
+
+  <div id="room">
+    <div class="panel" id="props">
+      <h3>THE ROOM</h3>
+      <div class="prop">Energy drink cans: <b id="p-cans">3</b></div>
+      <div class="prop">Plates in the sink: <b id="p-plates">1</b></div>
+      <div class="prop">Laundry chair: <b id="p-chair">warming up</b></div>
+      <div class="prop">Cable situation: <b id="p-cables">regrettable</b></div>
+      <div id="rat" class="hidden">A rat is watching the stream from the laundry chair. He seems supportive.</div>
+    </div>
+
+    <div class="panel" id="stage-panel">
+      <h3>ON THE MONITOR</h3>
+      <div id="monitor">
+        <div id="clip-kind"></div>
+        <div id="clip-title"></div>
+        <ul id="clip-flags"></ul>
+        <div id="clip-note"></div>
+      </div>
+      <div id="desk">— THE DESK OF A PROFESSIONAL —</div>
+      <div id="overlay" class="hidden">
+        <h2 id="overlay-title"></h2>
+        <p id="overlay-text"></p>
+        <button id="overlay-btn"></button>
+      </div>
+    </div>
+
+    <div class="panel">
+      <h3>CHAT</h3>
+      <div id="chat"></div>
+    </div>
+  </div>
+
+  <div id="reactions">
+    <button data-r="deadpan">Deadpan</button>
+    <button data-r="hype">Hype it</button>
+    <button data-r="garbage">"This is garbage"</button>
+    <button data-r="rant" class="rant">Pause &amp; rant (10 min)</button>
+  </div>
+  <div id="side-actions">
+    <button id="btn-clean">Clean the room (costs a clip &amp; some audience)</button>
+  </div>
+
+  <div id="clipcard" class="hidden">
+    <h2 id="clipcard-title">CLIP CARD</h2>
+    <p id="clipcard-text"></p>
+    <button id="btn-again" class="hidden">Run the week again</button>
+  </div>
+</div>
+<script src="theme.js"></script>
+<script src="engine.js"></script>
+</body>
+</html>
