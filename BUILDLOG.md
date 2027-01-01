@@ -22,3 +22,12 @@ How a human & his AI team enter a game jam, documented as it happens. Every entr
 - This repo created under the Model-Tweaking org with `dev` & `main` branches; design & architecture doc published (see `docs/`).
 - Toolchain verified for the build: Node, Python, zip & ffmpeg — nothing new to install.
 - Game code written today: **zero lines.** The window opens Jan 1 at midnight CT. The from-scratch rule stays clean.
+
+### Jan 1, 2027 — Day 1 (build window open)
+
+- Chris's call: no overnight start. First session began with him at 5:20 AM ET, coffee rules in effect.
+- Scaffold shipped by Muse (production lane): `index.html`, `styles.css`, `game.js` — the full core loop. Brief → three pitch cards → approve / cut / send back → chaos events → ship → Gatekeeper judgment → next level or retry. Meters: Budget, Days, Scope, Morale, Build.
+- Content v1 in data tables: 5 agent personalities (the Overbuilder, the Refactor Gremlin, the Yes-Man, the Free One, the Rookie), Levels 1 & 2 complete with 9 pitches each (a barbershop booking page; a dental check-in system), 10 chaos events, 10 Gatekeeper lines.
+- All JS syntax-checked; the full text passed the house-style grep (zero hits) before commit.
+- Packet 001 out to Gem (dev lane): Levels 3 & 4 content, 12 more events, 6 more Gatekeeper lines — exact schema, tuning bands & acceptance checks spelled out. His lane, his volume; Muse integrates after line-by-line review.
+- Capacity note: Gem's API is a $10 monthly credit (refreshed today), Grok's cap is spent deliberately, Muse's tokens stay earmarked. Time is the constraint, exactly as Chris called it on Day 0.
