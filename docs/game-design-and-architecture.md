@@ -43,8 +43,8 @@ Why this wins its audience: the player *is* Asmongold's viewer — he literally 
 **Editing rule (Chris, Dec 31, 2026):** all lanes edit dev only — nobody edits production directly. Muse is always the one who pushes dev → production. Dev gets a back-sync only when production itself was edited directly (emergency hotfix), never as a routine after a push.
 - **Chris** — entrant & human quarterback. Final calls, sign-ins (Discord phone verify, Twitch link, itch.io), trailer approval.
 - **Muse** — orchestrator & production lane. Architecture, game logic, integration, QA passes, itch.io packaging, submission checklist.
-- **Grok** — build lane. Systems & content drafts, pitch/event writing, playtest passes.
-- **Gem** — dev lane. Staged content & art drafts in Drive. Scope-checked like everyone else — the guardrails above are his too.
+- **Grok** — build lane. Systems & content drafts, pitch/event writing, playtest passes. His API cap is spent deliberately, not on bulk volume.
+- **Gem** — dev lane & the primary code-writing volume (Chris, Dec 31: Gem has plenty of time for real code writing). He works from Muse's precise assignment packets (spec, file list & acceptance checks spelled out, since he needs specific instructions). Muse reviews his code line by line before anything pushes. Scope-checked like everyone else — the guardrails above are his too.
 - **ChatGPT (free)** — QA lane only. Quick drafts & gut-checks. No paid plan (Chris, Dec 31: "I don't want to pay for that one").
 
 ## Open detail (Chris flagged Dec 31 — resolve during architecture, not a blocker)
