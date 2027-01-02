@@ -64,3 +64,8 @@ How a human & his AI team enter a game jam, documented as it happens. Every entr
 - Pass 8.1 — one cut (Chris): the live chat panel under the game is out. The fusion keeps the pitches, the room mess & the clip card; the game speaks for itself without a chat feed narrating it. Chat stays where it belongs — inside Rat Room Tycoon, where the desk is the game.
 - Pass 8.2 — the top window goes too (Chris): no title screen, no start button. The game opens on the bedroom itself, title & tagline painted on the scene. A click (or a tap, or Space) drops you straight into the run. Verdict & clip-card windows stay — those are the game talking, not a lobby.
 - **Cost of the first pass: $0 cash.** One fraction-of-a-cent Gemini API test call against the monthly credit; zero xAI spend (the test calls stalled in the proxy & never reached xAI); one focused Muse session & about an hour of Chris's morning in short bursts. The lean-budget posture is not a slogan so far — it is the receipt.
+### Jan 2, 2027 — Pass 9: Asmongold Office v0.11 (Gem, dev lane)
+
+- Gem's first build in the game cycle: the v3 chassis goes fully brand-blind. One engine, three skins — Asmongold Office (the jam entry), a SaaS demo skin & a newsroom theme written as pure JSON data with zero code. The engine holds no brand strings & no hard-coded colors; everything reads the theme pack.
+- Playfeel rev in the same pass: combo multiplier, Endless mode, pointer lock, pause, mute, touch steering buttons & a saved high score.
+- Chris playtested on Jan 2 & ruled it felt right; shipped dev → main the same morning. Content week opens Jan 4. The rating position (R in voice, PG in content for the jam skin; PG for the sellable default skin) goes in Gem's content packet, not the code.
