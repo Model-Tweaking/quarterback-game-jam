@@ -1,45 +1,166 @@
+:root {
+  --qb-page-bg: #0d0a06;
+  --qb-surface-bg: #1a1409;
+  --qb-border: #4a3a1c;
+  --qb-bar-bg: #3a2c14;
+  --qb-health: #7fae4c;
+  --qb-door: #a97b1f;
+  --qb-text: #f3e9d2;
+  --qb-accent: #ffb35e;
+  --qb-muted: #9b8c68;
+  --qb-btn-text: #1a1409;
+  --qb-btn-hover: #ffa02e;
+  --qb-quip: #d8c9a3;
+  --qb-overlay-bg: rgba(10, 8, 4, 0.82);
+  --qb-canvas-bg: #14100a;
+}
+
 * { box-sizing: border-box; margin: 0; padding: 0; }
 body {
   font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
-  background: #0d0a06;
-  color: #f3e9d2;
+  background: var(--qb-page-bg);
+  color: var(--qb-text);
   min-height: 100vh;
   display: flex;
   justify-content: center;
-  padding: 18px 12px 40px;
+  padding: 14px 10px 32px;
 }
 #wrap { width: 960px; max-width: 100%; }
 .hidden { display: none !important; }
 
 #hud {
-  display: flex; gap: 20px; align-items: center; flex-wrap: wrap;
-  background: #1a1409; border: 1px solid #4a3a1c; border-radius: 10px;
-  padding: 10px 16px; margin-bottom: 10px; font-size: 0.95rem;
+  display: flex; gap: 12px; align-items: center; flex-wrap: wrap;
+  background: var(--qb-surface-bg); border: 1px solid var(--qb-border); border-radius: 10px;
+  padding: 10px 14px; margin-bottom: 10px; font-size: 0.9rem;
 }
-#hud b { color: #ffb35e; }
-.hud-item.health, .hud-item.door { display: flex; align-items: center; gap: 8px; }
-.h.bar { width: 130px; height: 12px; background: #3a2c14; border-radius: 6px; overflow: hidden; }
-#hud-health { height: 100%; width: 100%; background: #7fae4c; transition: width 0.2s ease; }
-#hud-door { height: 100%; width: 0%; background: #a97b1f; transition: width 0.2s linear; }
-#hud-quip { width: 100%; font-style: italic; color: #d8c9a3; min-height: 1.2em; }
+#hud b { color: var(--qb-accent); }
+#hud-combo.hot {
+  padding: 1px 6px;
+  border-radius: 4px;
+  background: var(--qb-accent);
+  color: var(--qb-btn-text);
+}
+.hud-item.health, .hud-item.door { display: flex; align-items: center; gap: 7px; }
+.h.bar { width: 96px; height: 12px; background: var(--qb-bar-bg); border-radius: 6px; overflow: hidden; }
+#hud-health { height: 100%; width: 100%; background: var(--qb-health); transition: width 0.2s ease; }
+#hud-door { height: 100%; width: 0%; background: var(--qb-door); transition: width 0.2s linear; }
+.hud-actions {
+  margin-left: auto;
+  display: flex;
+  gap: 6px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+.hud-btn {
+  padding: 5px 10px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--qb-text);
+  background: var(--qb-bar-bg);
+  border: 1px solid var(--qb-border);
+  border-radius: 6px;
+  cursor: pointer;
+}
+.hud-btn:hover { border-color: var(--qb-accent); color: var(--qb-accent); }
+.hud-btn.active {
+  background: var(--qb-accent);
+  color: var(--qb-btn-text);
+  border-color: var(--qb-accent);
+}
+#hud-quip { width: 100%; font-style: italic; color: var(--qb-quip); min-height: 1.2em; }
 
 #stage { position: relative; }
 canvas {
   width: 100%; height: auto; display: block;
-  background: #14100a; border: 1px solid #4a3a1c; border-radius: 10px;
+  background: var(--qb-canvas-bg); border: 1px solid var(--qb-border); border-radius: 10px;
   cursor: crosshair; touch-action: none;
 }
-#overlay {
+canvas.aim-custom { cursor: none; }
+
+#debug-overlay {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  padding: 8px 10px;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.74rem;
+  line-height: 1.4;
+  color: var(--qb-accent);
+  background: rgba(8, 10, 14, 0.8);
+  border: 1px solid var(--qb-border);
+  border-radius: 6px;
+  pointer-events: none;
+  white-space: pre;
+}
+
+#touch-controls {
+  display: none;
+  position: absolute;
+  left: 10px;
+  right: 10px;
+  bottom: 12px;
+  justify-content: space-between;
+  pointer-events: none;
+}
+.steer-btn {
+  pointer-events: auto;
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  border: 1px solid var(--qb-border);
+  background: rgba(10, 12, 18, 0.62);
+  color: var(--qb-accent);
+  font-size: 1.5rem;
+  font-weight: 700;
+  touch-action: none;
+  user-select: none;
+}
+.steer-btn:active { background: var(--qb-accent); color: var(--qb-btn-text); }
+
+#overlay, #pause-overlay {
   position: absolute; inset: 0;
   display: flex; flex-direction: column; align-items: center; justify-content: center;
-  gap: 14px; text-align: center; padding: 24px;
-  background: rgba(10, 8, 4, 0.82); border-radius: 10px;
+  gap: 14px; text-align: center; padding: 20px;
+  background: var(--qb-overlay-bg); border-radius: 10px;
 }
-#overlay h1 { font-size: 2.6rem; letter-spacing: 0.08em; color: #ffb35e; }
-#overlay p { max-width: 52ch; line-height: 1.55; color: #e8dcc0; white-space: pre-line; }
-#overlay button {
-  padding: 13px 30px; font-size: 1.05rem; font-weight: 700; cursor: pointer;
-  background: #ffb35e; color: #1a1409; border: none; border-radius: 9px;
+#overlay h1, #pause-overlay h2 { font-size: clamp(1.5rem, 4vw, 2.5rem); letter-spacing: 0.08em; color: var(--qb-accent); }
+#overlay p, #pause-overlay p { max-width: 52ch; line-height: 1.5; color: var(--qb-text); white-space: pre-line; font-size: clamp(0.86rem, 2.2vw, 1rem); }
+#overlay button, #pause-overlay button {
+  padding: 12px 26px; font-size: 1rem; font-weight: 700; cursor: pointer;
+  background: var(--qb-accent); color: var(--qb-btn-text); border: none; border-radius: 9px;
 }
-#overlay button:hover { background: #ffa02e; }
-#controls-note { font-size: 0.85rem; color: #9b8c68; }
+#overlay button:hover, #pause-overlay button:hover { background: var(--qb-btn-hover); }
+
+#footer-bar {
+  margin-top: 10px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 18px;
+  justify-content: space-between;
+  align-items: center;
+}
+#controls-note { font-size: 0.84rem; color: var(--qb-muted); flex: 1 1 260px; }
+.theme-links { display: flex; gap: 6px; flex-wrap: wrap; }
+.theme-chip {
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--qb-accent);
+  text-decoration: none;
+  border: 1px solid var(--qb-border);
+  padding: 4px 10px;
+  border-radius: 6px;
+  white-space: nowrap;
+}
+.theme-chip:hover { background: var(--qb-surface-bg); }
+
+@media (max-width: 640px) {
+  body { padding: 8px 6px 24px; }
+  #hud { gap: 8px 10px; padding: 8px 10px; font-size: 0.8rem; }
+  .h.bar { width: 72px; height: 10px; }
+  .hud-actions { margin-left: 0; }
+  #touch-controls { display: flex; }
+  #controls-note { font-size: 0.76rem; }
+}
+@media (pointer: coarse) {
+  #touch-controls { display: flex; }
+}

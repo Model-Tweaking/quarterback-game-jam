@@ -3,67 +3,56 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Quarterback — an AI dev team survival game</title>
-<link rel="stylesheet" href="styles.css">
+<title>Quarterback: Asmongold AI Game Jam</title>
+<meta http-equiv="refresh" content="0; url=v3/index.html">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: "Segoe UI", system-ui, sans-serif;
+    background: #0d0a06;
+    color: #f3e9d2;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+  }
+  .card {
+    width: 100%;
+    max-width: 560px;
+    background: #1a1409;
+    border: 1px solid #4a3a1c;
+    border-radius: 12px;
+    padding: 26px;
+  }
+  h1 { color: #ffb35e; font-size: 1.7rem; margin-bottom: 8px; }
+  p { color: #d8c9a3; line-height: 1.5; margin-bottom: 18px; }
+  .links { display: grid; gap: 10px; }
+  a {
+    display: block;
+    padding: 12px 14px;
+    border-radius: 8px;
+    border: 1px solid #4a3a1c;
+    color: #f3e9d2;
+    text-decoration: none;
+    font-weight: 600;
+    background: #14100a;
+  }
+  a.primary { background: #ffb35e; color: #1a1409; border-color: #ffb35e; }
+  a:hover { border-color: #ffb35e; }
+</style>
 </head>
 <body>
-<div id="app">
-
-  <header id="hud" class="hidden">
-    <div class="meter"><span class="meter-label">Budget</span><span id="m-budget" class="meter-value">$0</span></div>
-    <div class="meter"><span class="meter-label">Days left</span><span id="m-days" class="meter-value">0</span></div>
-    <div class="meter"><span class="meter-label">Scope</span><div class="bar"><div id="m-scope" class="bar-fill scope"></div></div></div>
-    <div class="meter"><span class="meter-label">Morale</span><div class="bar"><div id="m-morale" class="bar-fill morale"></div></div></div>
-    <div class="meter"><span class="meter-label">Build</span><div class="bar"><div id="m-build" class="bar-fill build"></div></div></div>
-  </header>
-
-  <main id="screen-title" class="screen">
-    <h1>QUARTERBACK</h1>
-    <p class="tagline">You run an AI dev team. They are brilliant. They are completely out of control.</p>
-    <p class="sub">Scope it. Cut it. Ship it. Then face the Gatekeeper.</p>
-    <button id="btn-start" class="big-btn">Start the run</button>
-    <p class="fineprint">A game about the three-lane method: the human directs, the AI does the legwork, the human verifies.</p>
-  </main>
-
-  <main id="screen-brief" class="screen hidden">
-    <h2 id="brief-level"></h2>
-    <div class="card brief-card">
-      <div class="card-from" id="brief-client"></div>
-      <p id="brief-text"></p>
-      <div class="brief-stats" id="brief-stats"></div>
+  <main class="card">
+    <h1>Quarterback: Game Jam Builds</h1>
+    <p>Opening the active lead build (Asmongold Office v3). Pick another skin or archived experiment below:</p>
+    <div class="links">
+      <a class="primary" href="v3/index.html">Play Asmongold Office (Active Lead, v3 Chassis)</a>
+      <a href="v3/index.html?theme=demo">Play SaaS Slop Hunt (ModelTweaking Demo Skin)</a>
+      <a href="ratroom/index.html">Rat Room Tycoon (Standalone Title)</a>
+      <a href="v2/index.html">Archive: v2 Free-Roam Raycaster</a>
+      <a href="v4/index.html">Archive: v4 Top-Down Street Runner</a>
     </div>
-    <button id="btn-brief-go" class="big-btn">Open the pitch floor</button>
   </main>
-
-  <main id="screen-round" class="screen hidden">
-    <h2 id="round-title"></h2>
-    <p id="round-note" class="sub"></p>
-    <div id="pitch-row" class="pitch-row"></div>
-    <div id="event-box" class="hidden"></div>
-    <button id="btn-ship" class="big-btn hidden">Ship it to the Gatekeeper</button>
-  </main>
-
-  <main id="screen-judgment" class="screen hidden">
-    <h2>The Gatekeeper</h2>
-    <div class="card gate-card">
-      <div class="card-from">The Gatekeeper has reviewed your build</div>
-      <p id="judge-line"></p>
-      <div id="judge-stats" class="brief-stats"></div>
-    </div>
-    <button id="btn-judge-next" class="big-btn"></button>
-  </main>
-
-  <main id="screen-end" class="screen hidden">
-    <h1 id="end-title"></h1>
-    <p id="end-text" class="tagline"></p>
-    <button id="btn-again" class="big-btn">Run it back</button>
-  </main>
-
-</div>
-<script src="data/agents.js"></script>
-<script src="data/levels.js"></script>
-<script src="data/events.js"></script>
-<script src="data/gatekeeper.js"></script>
-<script src="game.js"></script>
 </body>
 </html>

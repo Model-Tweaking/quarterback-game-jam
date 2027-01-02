@@ -2,31 +2,87 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Slop Hunt — prototype 3</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Quarterback Chassis v0.11</title>
 <link rel="stylesheet" href="styles.css">
 </head>
 <body>
 <div id="wrap">
   <div id="hud" class="hidden">
-    <div class="hud-item">Score <b id="hud-score">0</b></div>
-    <div class="hud-item">Crossing <b id="hud-level">1</b></div>
-    <div class="hud-item health"><span>Health</span><div class="h bar"><div id="hud-health"></div></div></div>
-    <div class="hud-item door"><span>Door</span><div class="h bar"><div id="hud-door"></div></div></div>
-    <div class="hud-item">Room mess <b id="hud-mess">0%</b></div>
+    <div class="hud-item"><span id="label-score">Score</span> <b id="hud-score">0</b></div>
+    <div class="hud-item"><span id="label-stage">Stage</span> <b id="hud-level">1</b></div>
+    <div class="hud-item health"><span id="label-health">Health</span><div class="h bar"><div id="hud-health"></div></div></div>
+    <div class="hud-item door"><span id="label-goal">Goal</span><div class="h bar"><div id="hud-door"></div></div></div>
+    <div class="hud-item"><span id="label-meter">Meter</span> <b id="hud-mess">0%</b></div>
+    <div class="hud-item"><span id="label-combo">Combo</span> <b id="hud-combo">1x (0)</b></div>
+    <div class="hud-actions">
+      <button id="hud-lock" type="button" class="hud-btn" aria-pressed="false">Lock</button>
+      <button id="hud-endless" type="button" class="hud-btn" aria-pressed="false">Endless</button>
+      <button id="hud-pause" type="button" class="hud-btn">Pause</button>
+      <button id="hud-mute" type="button" class="hud-btn" aria-pressed="false">Mute</button>
+    </div>
     <div id="hud-quip"></div>
   </div>
   <div id="stage">
     <canvas id="game" width="960" height="600"></canvas>
+    <pre id="debug-overlay" class="hidden" aria-live="polite"></pre>
+    <div id="touch-controls" aria-label="Touch steering">
+      <button id="touch-left" type="button" class="steer-btn" aria-label="Steer left">&lt;</button>
+      <button id="touch-right" type="button" class="steer-btn" aria-label="Steer right">&gt;</button>
+    </div>
+    <div id="pause-overlay" class="hidden">
+      <h2 id="pause-title">PAUSED</h2>
+      <p id="pause-text">Press P or Esc to resume.</p>
+      <button id="pause-btn" type="button">Resume</button>
+    </div>
     <div id="overlay">
       <h1 id="overlay-title"></h1>
       <p id="overlay-text"></p>
-      <button id="overlay-btn"></button>
+      <button id="overlay-btn" type="button"></button>
     </div>
   </div>
-  <p id="controls-note"></p>
+  <div id="footer-bar">
+    <p id="controls-note"></p>
+    <div class="theme-links">
+      <a class="theme-chip" href="index.html">Asmongold Office</a>
+      <a class="theme-chip" href="?theme=demo">SaaS Demo</a>
+      <a class="theme-chip" href="?theme=json">JSON Newsroom</a>
+    </div>
+  </div>
 </div>
-<script src="theme.js"></script>
-<script src="engine.js"></script>
+<script>
+(function () {
+  var params = new URLSearchParams(window.location.search);
+  var mode = params.get("theme");
+  function loadEngine() {
+    var s2 = document.createElement("script");
+    s2.src = "engine.js";
+    document.body.appendChild(s2);
+  }
+  if (mode === "json") {
+    fetch("themes/example-json-theme.json")
+      .then(function (r) {
+        if (!r.ok) throw new Error("Failed to load JSON theme: " + r.status);
+        return r.json();
+      })
+      .then(function (data) {
+        window.QB_THEME = data;
+        loadEngine();
+      })
+      .catch(function (err) {
+        var el = document.getElementById("overlay-text");
+        var ov = document.getElementById("overlay");
+        if (ov) ov.classList.remove("hidden");
+        if (el) el.textContent = "Could not load JSON theme (" + err.message + "). Run over HTTP to test ?theme=json.";
+      });
+    return;
+  }
+  var themeSrc = mode === "demo" ? "themes/modeltweaking-demo.js" : "theme.js";
+  var s1 = document.createElement("script");
+  s1.src = themeSrc;
+  s1.onload = loadEngine;
+  document.body.appendChild(s1);
+})();
+</script>
 </body>
 </html>
